@@ -1,17 +1,96 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Three.js</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Studio 3D Renderizer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="app-container">
+        <!-- Barra lateral de configuración -->
+        <aside class="sidebar">
+            <h2>Configuración de Escena</h2>
+            
+            <!-- Sección Modelo -->
+            <div class="section">
+                <h3>Modelo 3D</h3>
+                <input type="file" id="modelFileInput" accept=".obj,.gltf,.glb">
+                <button id="replaceModelBtn" disabled>Reemplazar modelo</button>
+                <div id="modelInfo">Ningún modelo cargado</div>
+            </div>
+
+            <!-- Sección Fondo -->
+            <div class="section">
+                <h3>Fondo</h3>
+                <label>
+                    <input type="radio" name="bgType" value="color" checked> Color sólido
+                </label>
+                <label>
+                    <input type="radio" name="bgType" value="hdr"> HDRI
+                </label>
+                <div id="colorBgControl">
+                    <input type="color" id="bgColor" value="#111122">
+                </div>
+                <div id="hdrBgControl" style="display:none;">
+                    <input type="file" id="hdrFileInput" accept=".hdr,.jpg,.png">
+                    <small>HDRI o imagen equirectangular</small>
+                </div>
+            </div>
+
+            <!-- Sección Luces -->
+            <div class="section">
+                <h3>Luces (hasta 3)</h3>
+                <div id="lightsContainer">
+                    <!-- Se agregarán dinámicamente controles para cada luz -->
+                </div>
+                <button id="addLightBtn">+ Añadir luz</button>
+            </div>
+
+            <!-- Sección Material (solo si hay modelo) -->
+            <div class="section" id="materialSection" style="opacity:0.5; pointer-events:none;">
+                <h3>Material del modelo</h3>
+                <label>Color: <input type="color" id="materialColor" value="#cccccc"></label>
+                <label>Metalness: <input type="range" id="metalness" min="0" max="1" step="0.01" value="0.5"></label>
+                <label>Roughness: <input type="range" id="roughness" min="0" max="1" step="0.01" value="0.5"></label>
+                <label>Tipo: 
+                    <select id="materialType">
+                        <option value="plastic">Plástico</option>
+                        <option value="metal">Metal</option>
+                        <option value="rubber">Goma</option>
+                        <option value="wood">Madera</option>
+                    </select>
+                </label>
+            </div>
+
+            <!-- Botón Renderizar -->
+            <button id="renderBtn" disabled>🎨 Renderizar imagen</button>
+            <div id="renderStatus"></div>
+            <div id="downloadArea" style="display:none;">
+                <button id="downloadBtn">💾 Descargar imagen</button>
+                <select id="downloadFormat">
+                    <option value="png">PNG</option>
+                    <option value="jpg">JPG</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Visor 3D -->
+        <main class="viewer">
+            <canvas id="threeCanvas"></canvas>
+            <div class="controls-note">🖱️ Rotar: Click izquierdo | Zoom: Scroll</div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
     <script type="importmap">
         {
             "imports": {
-                "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
             }
         }
     </script>
-    
     <script type="module" src="main.js"></script>
 </body>
 </html>
