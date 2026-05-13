@@ -111,9 +111,12 @@ export class WebClient {
             });
 
             if (!response.ok) throw new Error(`Servidor respondió ${response.status}`);
+            
+            const {jobId} = await response.json();
 
-            const blob    = await response.blob();
-            const imageUrl = URL.createObjectURL(blob);
+            this.renderStatusDiv.innerText = '⏳ Procesando...';
+
+            const imageUrl = await this.pollJobResult(jobId);
 
             this.downloadArea.style.display = 'flex';
             this.downloadBtn.onclick = () => {
@@ -130,6 +133,34 @@ export class WebClient {
             this.renderBtn.disabled = false;
         }
     }
+
+
+
+private async pollJobResult(jobId: string): Promise<string> {
+    const maxAttempts = 30;
+    const intervalMs = 1000;
+
+    for (let i = 0; i < maxAttempts; i++) {
+        await new Promise(r => setTimeout(r, intervalMs));
+
+        const statusRes = await fetch(`http://localhost:8080/api/status/${jobId}`);
+        const { status } = await statusRes.json();
+
+        if (status === 'COMPLETED') {
+            const resultRes = await fetch(`http://localhost:8080/api/result/${jobId}`);
+            const blob = await resultRes.blob();
+            return URL.createObjectURL(blob);
+        }
+
+        if (status === 'FAILED') {
+            throw new Error('El render falló en el servidor');
+        }
+    }
+    throw new Error('Timeout esperando el render');
+}
+
+
+
 
     // ─── Descarga local (modo offline/demo) ──────────────────────────────────────
 
