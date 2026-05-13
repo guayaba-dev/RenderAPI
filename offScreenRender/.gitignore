@@ -1,0 +1,4 @@
+[B-b]uild/
+badloc.txt
+.cache/
+compile_commands.json
