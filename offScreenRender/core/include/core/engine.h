@@ -74,6 +74,4 @@ public:
       Renderer::EndDraw();
     }
   };
-
-  void shutDown() {};
 };

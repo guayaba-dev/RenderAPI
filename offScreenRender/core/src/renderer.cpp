@@ -25,6 +25,11 @@ unsigned int Renderer::rbo = 0;
 void Renderer::setActiveCamera(entt::entity &cam) { activeCamera = cam; };
 
 void Renderer::initFBO(int width, int height) {
+
+  std::cerr << "FBO: " << fbo << "\n";
+  std::cerr << "FBOtex: " << fboTexture << "\n";
+  std::cerr << "RBO: " << rbo << "\n";
+
   // Crear framebuffer
   glGenFramebuffers(1, &fbo);
   glBindFramebuffer(GL_FRAMEBUFFER, fbo);
@@ -68,7 +73,6 @@ std::vector<unsigned char> Renderer::capturePixels(int width, int height) {
 }
 
 void Renderer::BeginDraw() {
-  glClearColor(.8f, .2f, .3, 1.f);
   if (windowPtr->isOffscreen()) {
     glBindFramebuffer(GL_FRAMEBUFFER, fbo);
   } else {

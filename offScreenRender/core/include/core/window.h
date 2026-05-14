@@ -16,6 +16,7 @@ class Window {
 
 public:
   Window(int width = 800, int height = 600);
+  ~Window();
 
   static Window *createOffscreen(int width = 1920, int height = 1080);
 
@@ -37,6 +38,4 @@ public:
 
   int getWidth() { return width; }
   int getHeight() { return height; }
-
-  ~Window();
 };

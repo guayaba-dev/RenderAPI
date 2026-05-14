@@ -1,0 +1,2737 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007fdb5321b384, pid=187459, tid=187551
+#
+# JRE version: OpenJDK Runtime Environment (21.0.11+10) (build 21.0.11+10)
+# Java VM: OpenJDK 64-Bit Server VM (21.0.11+10, mixed mode, emulated-client, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# C  [libwayland-client.so.0+0x7384]  wl_proxy_marshal_flags+0x64
+#
+# Core dump will be written. Default location: Core dumps may be processed with "/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F" (or dumping to /home/juandev/CodingProjects/college/RenderAPI/RenderAPIbackend/core.187459)
+#
+# If you would like to submit a bug report, please visit:
+#   https://bugreport.java.com/bugreport/crash.jsp
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -XX:TieredStopAtLevel=1 com.studio3d.backend.RenderApIbackendApplication
+
+Host: Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz, 4 cores, 7G, EndeavourOS Linux
+Time: Wed May 13 17:59:56 2026 -05 elapsed time: 201.973532 seconds (0d 0h 3m 21s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007fdaac83b560):  JavaThread "http-nio-8080-exec-7" daemon [_thread_in_native, id=187551, stack(0x00007fdadedff000,0x00007fdadeeff000) (1024K)]
+
+Stack: [0x00007fdadedff000,0x00007fdadeeff000],  sp=0x00007fdadeefb2e0,  free space=1008k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libwayland-client.so.0+0x7384]  wl_proxy_marshal_flags+0x64
+C  [libglfw.so.3+0x1cee2]
+C  [libglfw.so.3+0xc92b]  glfwDestroyWindow+0x7b
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  com.studio3d.backend.engine.CppEngineAdapter.renderSceneNative(Ljava/lang/String;II)[B+0
+j  com.studio3d.backend.engine.CppEngineAdapter.render(Lcom/studio3d/backend/model/RenderRequest$RenderSettings;Ljava/lang/String;)[B+10
+j  com.studio3d.backend.service.JobService.processJob(Lcom/studio3d/backend/model/RenderJob;)V+47
+j  com.studio3d.backend.service.JobService.createJob(Lcom/studio3d/backend/model/SceneData;)Lcom/studio3d/backend/model/RenderJob;+40
+j  com.studio3d.backend.controller.RenderController.submitRender(Lorg/springframework/web/multipart/MultipartFile;Ljava/lang/String;)Lorg/springframework/http/ResponseEntity;+39
+j  java.lang.invoke.LambdaForm$DMH+0x00007fdae4218000.invokeVirtual(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;+14 java.base@21.0.11
+j  java.lang.invoke.LambdaForm$MH+0x00007fdae4391000.invoke(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;+73 java.base@21.0.11
+J 3454 c1 jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; java.base@21.0.11 (92 bytes) @ 0x00007fdb508f403c [0x00007fdb508f3ca0+0x000000000000039c]
+J 3659 c1 java.lang.reflect.Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; java.base@21.0.11 (108 bytes) @ 0x00007fdb50372cc4 [0x00007fdb50372b00+0x00000000000001c4]
+j  org.springframework.web.method.support.InvocableHandlerMethod.doInvoke([Ljava/lang/Object;)Ljava/lang/Object;+55
+j  org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(Lorg/springframework/web/context/request/NativeWebRequest;Lorg/springframework/web/method/support/ModelAndViewContainer;[Ljava/lang/Object;)Ljava/lang/Object;+82
+j  org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(Lorg/springframework/web/context/request/ServletWebRequest;Lorg/springframework/web/method/support/ModelAndViewContainer;[Ljava/lang/Object;)V+4
+j  org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Lorg/springframework/web/method/HandlerMethod;)Lorg/springframework/web/servlet/ModelAndView;+309
+j  org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Lorg/springframework/web/method/HandlerMethod;)Lorg/springframework/web/servlet/ModelAndView;+81
+j  org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljava/lang/Object;)Lorg/springframework/web/servlet/ModelAndView;+7
+j  org.springframework.web.servlet.DispatcherServlet.doDispatch(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V+259
+j  org.springframework.web.servlet.DispatcherServlet.doService(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V+242
+j  org.springframework.web.servlet.FrameworkServlet.processRequest(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V+70
+j  org.springframework.web.servlet.FrameworkServlet.doPost(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V+3
+j  jakarta.servlet.http.HttpServlet.service(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V+150
+j  org.springframework.web.servlet.FrameworkServlet.service(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;)V+20
+j  jakarta.servlet.http.HttpServlet.service(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+37
+j  org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+300
+j  org.apache.catalina.core.ApplicationFilterChain.doFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+99
+j  org.apache.tomcat.websocket.server.WsFilter.doFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;Ljakarta/servlet/FilterChain;)V+21
+j  org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+130
+j  org.apache.catalina.core.ApplicationFilterChain.doFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+99
+j  org.springframework.web.filter.RequestContextFilter.doFilterInternal(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V+21
+j  org.springframework.web.filter.OncePerRequestFilter.doFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;Ljakarta/servlet/FilterChain;)V+150
+j  org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+130
+j  org.apache.catalina.core.ApplicationFilterChain.doFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+99
+j  org.springframework.web.filter.FormContentFilter.doFilterInternal(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V+38
+j  org.springframework.web.filter.OncePerRequestFilter.doFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;Ljakarta/servlet/FilterChain;)V+150
+j  org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+130
+j  org.apache.catalina.core.ApplicationFilterChain.doFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+99
+j  org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(Ljakarta/servlet/http/HttpServletRequest;Ljakarta/servlet/http/HttpServletResponse;Ljakarta/servlet/FilterChain;)V+53
+j  org.springframework.web.filter.OncePerRequestFilter.doFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;Ljakarta/servlet/FilterChain;)V+150
+j  org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+130
+j  org.apache.catalina.core.ApplicationFilterChain.doFilter(Ljakarta/servlet/ServletRequest;Ljakarta/servlet/ServletResponse;)V+99
+j  org.apache.catalina.core.StandardWrapperValve.invoke(Lorg/apache/catalina/connector/Request;Lorg/apache/catalina/connector/Response;)V+514
+j  org.apache.catalina.core.StandardContextValve.invoke(Lorg/apache/catalina/connector/Request;Lorg/apache/catalina/connector/Response;)V+169
+j  org.apache.catalina.authenticator.AuthenticatorBase.invoke(Lorg/apache/catalina/connector/Request;Lorg/apache/catalina/connector/Response;)V+218
+j  org.apache.catalina.core.StandardHostValve.invoke(Lorg/apache/catalina/connector/Request;Lorg/apache/catalina/connector/Response;)V+131
+j  org.apache.catalina.valves.ErrorReportValve.invoke(Lorg/apache/catalina/connector/Request;Lorg/apache/catalina/connector/Response;)V+6
+j  org.apache.catalina.core.StandardEngineValve.invoke(Lorg/apache/catalina/connector/Request;Lorg/apache/catalina/connector/Response;)V+59
+j  org.apache.catalina.connector.CoyoteAdapter.service(Lorg/apache/coyote/Request;Lorg/apache/coyote/Response;)V+188
+j  org.apache.coyote.http11.Http11Processor.service(Lorg/apache/tomcat/util/net/SocketWrapperBase;)Lorg/apache/tomcat/util/net/AbstractEndpoint$Handler$SocketState;+795
+j  org.apache.coyote.AbstractProcessorLight.process(Lorg/apache/tomcat/util/net/SocketWrapperBase;Lorg/apache/tomcat/util/net/SocketEvent;)Lorg/apache/tomcat/util/net/AbstractEndpoint$Handler$SocketState;+152
+j  org.apache.coyote.AbstractProtocol$ConnectionHandler.process(Lorg/apache/tomcat/util/net/SocketWrapperBase;Lorg/apache/tomcat/util/net/SocketEvent;)Lorg/apache/tomcat/util/net/AbstractEndpoint$Handler$SocketState;+482
+j  org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun()V+249
+j  org.apache.tomcat.util.net.SocketProcessorBase.run()V+32
+j  org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(Lorg/apache/tomcat/util/threads/ThreadPoolExecutor$Worker;)V+92
+j  org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run()V+5
+j  org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run()V+4
+j  java.lang.Thread.runWith(Ljava/lang/Object;Ljava/lang/Runnable;)V+5 java.base@21.0.11
+j  java.lang.Thread.run()V+19 java.base@21.0.11
+v  ~StubRoutines::call_stub 0x00007fdb50200cc6
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x00007fdd85e6ccba
+
+Registers:
+RAX=0x0000000000000000, RBX=0x0000000000000000, RCX=0x0000000000000003, RDX=0x00007fdadeefb2f0
+RSP=0x00007fdadeefb2e0, RBP=0x00007fdadeefb490, RSI=0x00007fdd85e6ccaa, RDI=0x00007fda7820a620
+R8 =0x0000000000000001, R9 =0x00007fdb5321b320, R10=0x0000000000000051, R11=0x00007fda7820a620
+R12=0x0000000000000000, R13=0x00007fda843143b0, R14=0x0000000000000780, R15=0x00007fdaac83b560
+RIP=0x00007fdb5321b384, EFLAGS=0x0000000000010246, CSGSFS=0x002b000000000033, ERR=0x0000000000000004
+  TRAPNO=0x000000000000000e
+
+XMM[0]=0x0000000000000000 0x0000000000000000
+XMM[1]=0x0000000000000000 0x0000000000000000
+XMM[2]=0x0000000000000000 0x0000000000000000
+XMM[3]=0x0000000000000000 0x000000003f600000
+XMM[4]=0x0000000000000000 0x0000000000000000
+XMM[5]=0x0000000000000000 0x000000003f800000
+XMM[6]=0x0000000000000000 0x0000000000000000
+XMM[7]=0x0000000000000000 0x0000000044870000
+XMM[8]=0x0000000000000000 0x0000000000000000
+XMM[9]=0x00007fda7cd95fc0 0x00007fda7cd94f00
+XMM[10]=0x00007fda7cd96200 0x00007fda7cd95140
+XMM[11]=0x3f7f00003f7f0000 0x3f7f00003f7f0000
+XMM[12]=0x00007fda7cd96ec0 0x00007fda7cd970a0
+XMM[13]=0x00007fda7cd95740 0x00007fda7cd94680
+XMM[14]=0x3b8080813b808081 0x3b8080813b808081
+XMM[15]=0x0000000000000000 0x0000000000000000
+  MXCSR=0x00001fa2
+
+
+Register to memory mapping:
+
+RAX=0x0 is null
+RBX=0x0 is null
+RCX=0x0000000000000003 is an unknown value
+RDX=0x00007fdadeefb2f0 is pointing into the stack for thread: 0x00007fdaac83b560
+RSP=0x00007fdadeefb2e0 is pointing into the stack for thread: 0x00007fdaac83b560
+RBP=0x00007fdadeefb490 is pointing into the stack for thread: 0x00007fdaac83b560
+RSI=0x00007fdd85e6ccaa is an unknown value
+RDI=0x00007fda7820a620 points into unknown readable memory: 0x00007fdd85e6ccaa | aa cc e6 85 dd 7f 00 00
+R8 =0x0000000000000001 is an unknown value
+R9 =0x00007fdb5321b320: wl_proxy_marshal_flags+0x0000000000000000 in /usr/lib/libwayland-client.so.0 at 0x00007fdb53214000
+R10=0x0000000000000051 is an unknown value
+R11=0x00007fda7820a620 points into unknown readable memory: 0x00007fdd85e6ccaa | aa cc e6 85 dd 7f 00 00
+R12=0x0 is null
+R13=0x00007fda843143b0 points into unknown readable memory: 0x00007fdb536d0b68 | 68 0b 6d 53 db 7f 00 00
+R14=0x0000000000000780 is an unknown value
+R15=0x00007fdaac83b560 is a thread
+
+Top of Stack: (sp=0x00007fdadeefb2e0)
+0x00007fdadeefb2e0:   00007fda000000ea 0000000300000001   ................
+0x00007fdadeefb2f0:   00007fda8475b996 00007fda8475b970   ..u.....p.u.....
+0x00007fdadeefb300:   00007fda8475b970 00007fda8475b970   p.u.....p.u.....
+0x00007fdadeefb310:   00007fda8475b970 00007fda8475b970   p.u.....p.u.....
+0x00007fdadeefb320:   00007fda8475b996 0000000000000000   ..u.............
+0x00007fdadeefb330:   0000000000000000 0000000000000000   ................
+0x00007fdadeefb340:   0000000000000000 0000000000000000   ................
+0x00007fdadeefb350:   00000080deefb3a0 0000000000000000   ................
+0x00007fdadeefb360:   0000000000000000 0000000000000000   ................
+0x00007fdadeefb370:   00007fdadeefb380 00007fda845644d0   .........DV.....
+0x00007fdadeefb380:   ffffffffffffffff 0000000000000000   ................
+0x00007fdadeefb390:   00007fdadeefb3c0 00007fda7ccbfca8   ...........|....
+0x00007fdadeefb3a0:   00007fdaffffffff 0000000000000000   ................
+0x00007fdadeefb3b0:   00007fda8475f670 00007fdb54e07ee0   p.u......~.T....
+0x00007fdadeefb3c0:   0000000000000000 00007fda7ccc3b33   ........3;.|....
+0x00007fdadeefb3d0:   00007fdadeefb470 b2106959882f9b00   p........./.Yi..
+0x00007fdadeefb3e0:   00007fda842f8670 00007fdb5321b320   p./..... .!S....
+0x00007fdadeefb3f0:   00007fdadeefb508 00007fdadeefb50c   ................
+0x00007fdadeefb400:   00007fdadeefb430 00007fdb54ca34e8   0........4.T....
+0x00007fdadeefb410:   00000000000082d0 0000000000000d90   ................
+0x00007fdadeefb420:   00007fda84772d60 00007fda84000030   `-w.....0.......
+0x00007fdadeefb430:   00007fdadeefb470 b2106959882f9b00   p........./.Yi..
+0x00007fdadeefb440:   00000000000082d0 000000000000003e   ........>.......
+0x00007fdadeefb450:   00007fda8478b230 00007fdb500b1768   0.x.....h..P....
+0x00007fdadeefb460:   00007fda7eaab305 00007fdb500b280c   ...~.....(.P....
+0x00007fdadeefb470:   00007fdadeefb4b0 00007fda7821c1b0   ..........!x....
+0x00007fdadeefb480:   00007fdb500fe820 00007fda843143b0    ..P.....C1.....
+0x00007fdadeefb490:   00007fdadeefb4c0 00007fdb30990ee2   ...........0....
+0x00007fdadeefb4a0:   00007fdb5321b320 00007fda7820a620    .!S.... . x....
+0x00007fdadeefb4b0:   00007fdadeefb640 00007fda7821c1b0   @.........!x....
+0x00007fdadeefb4c0:   00007fdadeefb4e0 00007fdb3098092b   ........+..0....
+0x00007fdadeefb4d0:   0000000000000000 00007fdadeefb640   ........@.......
+
+Instructions: (pc=0x00007fdb5321b384)
+0x00007fdb5321b284:   8d 95 60 fe ff ff 48 89 85 68 fe ff ff 48 8d 85
+0x00007fdb5321b294:   30 ff ff ff 48 8b 71 10 48 89 85 70 fe ff ff 44
+0x00007fdb5321b2a4:   89 e8 c7 85 60 fe ff ff 20 00 00 00 48 8d 04 40
+0x00007fdb5321b2b4:   c7 85 64 fe ff ff 30 00 00 00 48 8d 04 c6 48 8d
+0x00007fdb5321b2c4:   b5 80 fe ff ff 48 8b 78 08 e8 5e bf ff ff 45 89
+0x00007fdb5321b2d4:   e0 48 89 d9 44 89 ee 48 8d 95 80 fe ff ff 4c 89
+0x00007fdb5321b2e4:   df ff 15 3d 7b 00 00 48 8b 95 28 ff ff ff 64 48
+0x00007fdb5321b2f4:   2b 14 25 28 00 00 00 75 10 48 81 c4 80 01 00 00
+0x00007fdb5321b304:   5b 41 5c 41 5d 41 5e 5d c3 ff 15 dd 7a 00 00 66
+0x00007fdb5321b314:   90 66 66 2e 0f 1f 84 00 00 00 00 00 f3 0f 1e fa
+0x00007fdb5321b324:   55 49 89 fb 48 89 e5 41 55 41 54 49 89 d4 53 89
+0x00007fdb5321b334:   f3 48 81 ec 98 01 00 00 4c 89 8d 58 ff ff ff 84
+0x00007fdb5321b344:   c0 74 26 0f 29 85 60 ff ff ff 0f 29 8d 70 ff ff
+0x00007fdb5321b354:   ff 0f 29 55 80 0f 29 5d 90 0f 29 65 a0 0f 29 6d
+0x00007fdb5321b364:   b0 0f 29 75 c0 0f 29 7d d0 89 8d 5c fe ff ff 49
+0x00007fdb5321b374:   8b 33 48 8d 95 60 fe ff ff 44 89 85 58 fe ff ff
+0x00007fdb5321b384:   48 8b 4e 10 48 8d b5 80 fe ff ff 64 48 8b 04 25
+0x00007fdb5321b394:   28 00 00 00 48 89 85 28 ff ff ff 31 c0 48 8d 45
+0x00007fdb5321b3a4:   10 c7 85 60 fe ff ff 28 00 00 00 48 89 85 68 fe
+0x00007fdb5321b3b4:   ff ff 48 8d 85 30 ff ff ff 48 89 85 70 fe ff ff
+0x00007fdb5321b3c4:   89 d8 c7 85 64 fe ff ff 30 00 00 00 48 8d 04 40
+0x00007fdb5321b3d4:   48 8d 04 c1 48 8b 78 08 e8 4f be ff ff 4c 89 e2
+0x00007fdb5321b3e4:   8b 8d 5c fe ff ff 89 de 44 8b 85 58 fe ff ff 4c
+0x00007fdb5321b3f4:   8d 8d 80 fe ff ff 4c 89 df ff 15 2d 7a 00 00 48
+0x00007fdb5321b404:   8b 95 28 ff ff ff 64 48 2b 14 25 28 00 00 00 75
+0x00007fdb5321b414:   0e 48 81 c4 98 01 00 00 5b 41 5c 41 5d 5d c3 ff
+0x00007fdb5321b424:   15 c7 79 00 00 0f 1f 80 00 00 00 00 f3 0f 1e fa
+0x00007fdb5321b434:   55 48 89 e5 41 54 49 89 fc 53 48 8b 47 18 48 8d
+0x00007fdb5321b444:   98 28 01 00 00 48 89 df ff 15 86 7b 00 00 41 f6
+0x00007fdb5321b454:   44 24 28 04 75 16 4c 89 e7 e8 2e ec ff ff 48 89
+0x00007fdb5321b464:   df 5b 41 5c 5d ff 25 79 7a 00 00 90 48 8d 3d 99
+0x00007fdb5321b474:   32 00 00 31 c0 e8 c2 ce ff ff 66 90 f3 0f 1e fa
+
+
+Stack slot to memory mapping:
+
+stack at sp + 0 slots: 0x00007fda000000ea is an unknown value
+stack at sp + 1 slots: 0x0000000300000001 is an unknown value
+stack at sp + 2 slots: 0x00007fda8475b996 points into unknown readable memory: 00 00
+stack at sp + 3 slots: 0x00007fda8475b970 points into unknown readable memory: 0x726f432820362e34 | 34 2e 36 20 28 43 6f 72
+stack at sp + 4 slots: 0x00007fda8475b970 points into unknown readable memory: 0x726f432820362e34 | 34 2e 36 20 28 43 6f 72
+stack at sp + 5 slots: 0x00007fda8475b970 points into unknown readable memory: 0x726f432820362e34 | 34 2e 36 20 28 43 6f 72
+stack at sp + 6 slots: 0x00007fda8475b970 points into unknown readable memory: 0x726f432820362e34 | 34 2e 36 20 28 43 6f 72
+stack at sp + 7 slots: 0x00007fda8475b970 points into unknown readable memory: 0x726f432820362e34 | 34 2e 36 20 28 43 6f 72
+
+
+Compiled method (c1) 201983 3454   !   1       jdk.internal.reflect.DirectMethodHandleAccessor::invoke (92 bytes)
+ total in heap  [0x00007fdb508f3910,0x00007fdb508f5848] = 7992
+ relocation     [0x00007fdb508f3a68,0x00007fdb508f3c88] = 544
+ main code      [0x00007fdb508f3ca0,0x00007fdb508f4768] = 2760
+ stub code      [0x00007fdb508f4768,0x00007fdb508f4890] = 296
+ oops           [0x00007fdb508f4890,0x00007fdb508f48a0] = 16
+ metadata       [0x00007fdb508f48a0,0x00007fdb508f4908] = 104
+ scopes data    [0x00007fdb508f4908,0x00007fdb508f4c48] = 832
+ scopes pcs     [0x00007fdb508f4c48,0x00007fdb508f5058] = 1040
+ dependencies   [0x00007fdb508f5058,0x00007fdb508f5060] = 8
+ handler table  [0x00007fdb508f5060,0x00007fdb508f5780] = 1824
+ nul chk table  [0x00007fdb508f5780,0x00007fdb508f5848] = 200
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x00007fdae319c250} 'invoke' '(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;' in 'jdk/internal/reflect/DirectMethodHandleAccessor'
+  # this:     rsi:rsi   = 'jdk/internal/reflect/DirectMethodHandleAccessor'
+  # parm0:    rdx:rdx   = 'java/lang/Object'
+  # parm1:    rcx:rcx   = '[Ljava/lang/Object;'
+  #           [sp+0x180]  (sp of caller)
+  0x00007fdb508f3ca0: 448b 5608 | 49bb 0000 | 00e3 da7f | 0000 4d03 | d34c 3bd0 
+
+  0x00007fdb508f3cb4: ;   {runtime_call ic_miss_stub}
+  0x00007fdb508f3cb4: 0f85 c6a3 | 95ff 660f | 1f44 0000 
+[Verified Entry Point]
+  0x00007fdb508f3cc0: 8984 2400 | c0fe ff55 | 4881 ec70 | 0100 0090 | 4181 7f20 | 0300 0000 
+
+  0x00007fdb508f3cd8: ;   {runtime_call StubRoutines (final stubs)}
+  0x00007fdb508f3cd8: 7405 e8a1 | 0794 ff48 | 89b4 24b0 | 0000 0048 | 8994 24c0 | 0000 0048 | 898c 24b8 | 0000 008b 
+  0x00007fdb508f3cf8: 7e10 81e7 | 0002 0000 | 81ff 0002 | 0000 bf00 | 0000 0075 | 05bf 0100 | 0000 83e7 | 0185 ff0f 
+  0x00007fdb508f3d18: 8547 0000 | 008b 7e14 
+
+  0x00007fdb508f3d20: ; implicit exception: dispatches to 0x00007fdb508f45e9
+  0x00007fdb508f3d20: 8b5a 0849 | ba00 0000 | e3da 7f00 | 0049 03da | 488b 5b70 | 488b 1b48 | 3b07 488b | d348 8bf7 
+  0x00007fdb508f3d40: 0f1f 8000 
+
+  0x00007fdb508f3d44: ;   {optimized virtual_call}
+  0x00007fdb508f3d44: 0000 00e8 
+
+  0x00007fdb508f3d48: ; ImmutableOopMap {[176]=Oop [184]=Oop [192]=Oop }
+                      ;*invokevirtual isAssignableFrom {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::checkReceiver@8 (line 196)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@9 (line 99)
+  0x00007fdb508f3d48: f434 b4ff 
+
+  0x00007fdb508f3d4c: ;   {other}
+  0x00007fdb508f3d4c: 0f1f 8400 | 3c04 0000 | 85c0 0f84 | 5507 0000 | 488b b424 | b000 0000 | 8b56 0c48 | 8bf2 488b 
+  0x00007fdb508f3d6c: 9424 b800 | 0000 0f1f 
+
+  0x00007fdb508f3d74: ;   {static_call}
+  0x00007fdb508f3d74: 4400 00e8 
+
+  0x00007fdb508f3d78: ; ImmutableOopMap {[176]=Oop [184]=Oop [192]=Oop }
+                      ;*invokestatic checkArgumentCount {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@17 (line 101)
+  0x00007fdb508f3d78: 24f6 ffff 
+
+  0x00007fdb508f3d7c: ;   {other}
+  0x00007fdb508f3d7c: 0f1f 8400 | 6c04 0001 | 488b b424 | b000 0000 | 8b7e 0c85 | ff0f 84c2 | 0100 0083 | ff01 0f84 
+  0x00007fdb508f3d9c: 5101 0000 | 83ff 020f | 84d0 0000 | 0083 ff03 | 0f84 4700 | 0000 8b7e | 1848 89bc | 24c8 0000 
+  0x00007fdb508f3dbc: 008b 5f10 
+
+  0x00007fdb508f3dc0: ;   {oop(a 'java/lang/invoke/MethodType'{0x00000000ffd10fa8} = (Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f3dc0: 48b8 a80f | d1ff 0000 | 0000 483b | d80f 85d4 | 0300 008b | 5f14 8b5b | 1c48 85db | 0f85 c802 
+  0x00007fdb508f3de0: 0000 488b 
+
+  0x00007fdb508f3de4: ;   {static_call}
+  0x00007fdb508f3de4: f766 90e8 
+
+  0x00007fdb508f3de8: ; ImmutableOopMap {[176]=Oop [184]=Oop [192]=Oop [200]=Oop }
+                      ;*invokestatic maybeCustomize {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkCustomized@19 (line 627)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@14
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@104 (line 157)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f3de8: 94ab 95ff 
+
+  0x00007fdb508f3dec: ;   {other}
+  0x00007fdb508f3dec: 0f1f 8400 | dc04 0002 | e9b1 0200 | 0048 8b8c | 24b8 0000 | 008b 7e18 | 4889 bc24 | e800 0000 
+  0x00007fdb508f3e0c: ; implicit exception: dispatches to 0x00007fdb508f45fd
+  0x00007fdb508f3e0c: 8b59 0cb8 | 0200 0000 | 3bc3 0f8d | e607 0000 | 8b59 1048 | 899c 24d0 | 0000 008b | 4114 4889 
+  0x00007fdb508f3e2c: 8424 d800 | 0000 8b51 | 1848 8994 | 24e0 0000 | 008b 4f10 
+
+  0x00007fdb508f3e40: ;   {oop(a 'java/lang/invoke/MethodType'{0x0000000087ef3380} = (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f3e40: 49b8 8033 | ef87 0000 | 0000 493b | c80f 8524 | 0300 008b | 4f14 8b49 | 1c48 85c9 | 0f85 f801 
+  0x00007fdb508f3e60: 0000 488b 
+
+  0x00007fdb508f3e64: ;   {static_call}
+  0x00007fdb508f3e64: f766 90e8 
+
+  0x00007fdb508f3e68: ; ImmutableOopMap {[176]=Oop [192]=Oop [208]=Oop [216]=Oop [224]=Oop [232]=Oop }
+                      ;*invokestatic maybeCustomize {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkCustomized@19 (line 627)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae410d000::invokeExact_MT@15
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@92 (line 156)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f3e68: 14ab 95ff 
+
+  0x00007fdb508f3e6c: ;   {other}
+  0x00007fdb508f3e6c: 0f1f 8400 | 5c05 0003 | e9e1 0100 | 0048 8b8c | 24b8 0000 | 008b 7e18 | 4889 bc24 | 0001 0000 
+  0x00007fdb508f3e8c: ; implicit exception: dispatches to 0x00007fdb508f4611
+  0x00007fdb508f3e8c: 8b59 0cb8 | 0100 0000 | 3bc3 0f8d | 7a07 0000 | 8b59 1048 | 899c 24f0 | 0000 008b | 4114 4889 
+  0x00007fdb508f3eac: 8424 f800 | 0000 8b57 
+
+  0x00007fdb508f3eb4: ;   {oop(a 'java/lang/invoke/MethodType'{0x0000000087ef3178} = (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f3eb4: 1048 b978 | 31ef 8700 | 0000 0048 | 3bd1 0f85 | 7f02 0000 | 8b57 148b | 521c 4885 | d20f 853b 
+  0x00007fdb508f3ed4: 0100 0048 | 8bf7 0f1f 
+
+  0x00007fdb508f3edc: ;   {static_call}
+  0x00007fdb508f3edc: 4400 00e8 
+
+  0x00007fdb508f3ee0: ; ImmutableOopMap {[176]=Oop [192]=Oop [240]=Oop [248]=Oop [256]=Oop }
+                      ;*invokestatic maybeCustomize {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkCustomized@19 (line 627)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae4110000::invokeExact_MT@15
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@72 (line 155)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f3ee0: bc4a ccff 
+
+  0x00007fdb508f3ee4: ;   {other}
+  0x00007fdb508f3ee4: 0f1f 8400 | d405 0004 | e921 0100 | 0048 8b8c | 24b8 0000 | 008b 7e18 | 4889 bc24 | 1001 0000 
+  0x00007fdb508f3f04: ; implicit exception: dispatches to 0x00007fdb508f4625
+  0x00007fdb508f3f04: 8379 0c00 | 0f86 2107 | 0000 8b59 | 1048 899c | 2408 0100 | 008b 4710 
+
+  0x00007fdb508f3f1c: ;   {oop(a 'java/lang/invoke/MethodType'{0x0000000087ef2f78} = (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f3f1c: 48ba 782f | ef87 0000 | 0000 483b | c20f 85e8 | 0100 008b | 4714 8b40 | 1c48 85c0 | 0f85 9400 
+  0x00007fdb508f3f3c: 0000 488b | f766 0f1f 
+
+  0x00007fdb508f3f44: ;   {static_call}
+  0x00007fdb508f3f44: 4400 00e8 
+
+  0x00007fdb508f3f48: ; ImmutableOopMap {[176]=Oop [192]=Oop [264]=Oop [272]=Oop }
+                      ;*invokestatic maybeCustomize {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkCustomized@19 (line 627)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@14
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@55 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f3f48: 544a ccff 
+
+  0x00007fdb508f3f4c: ;   {other}
+  0x00007fdb508f3f4c: 0f1f 8400 | 3c06 0005 | e979 0000 | 008b 7e18 | 4889 bc24 | 1801 0000 
+
+  0x00007fdb508f3f64: ; implicit exception: dispatches to 0x00007fdb508f464b
+                      ;   {oop(a 'java/lang/invoke/MethodType'{0x0000000087ef2e48} = (Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f3f64: 8b5f 1048 | b848 2eef | 8700 0000 | 0048 3bd8 | 0f85 7001 | 0000 8b5f | 148b 5b1c | 4885 db0f 
+  0x00007fdb508f3f84: 8513 0000 | 0048 8bf7 
+
+  0x00007fdb508f3f8c: ;   {static_call}
+  0x00007fdb508f3f8c: 6666 90e8 
+
+  0x00007fdb508f3f90: ; ImmutableOopMap {[176]=Oop [192]=Oop [280]=Oop }
+                      ;*invokestatic maybeCustomize {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkCustomized@19 (line 627)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@14
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@41 (line 153)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f3f90: 0c4a ccff 
+
+  0x00007fdb508f3f94: ;   {other}
+  0x00007fdb508f3f94: 0f1f 8400 | 8406 0006 | 488b 9424 | c000 0000 | 488b b424 | 1801 0000 
+
+  0x00007fdb508f3fac: ;   {optimized virtual_call}
+  0x00007fdb508f3fac: 6666 90e8 
+
+  0x00007fdb508f3fb0: ; ImmutableOopMap {[176]=Oop }
+                      ;*invokevirtual invokeBasic {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@19
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@41 (line 153)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f3fb0: cc78 b0ff 
+
+  0x00007fdb508f3fb4: ;   {other}
+  0x00007fdb508f3fb4: 0f1f 8400 | a406 0007 | 4881 c470 | 0100 005d 
+
+  0x00007fdb508f3fc4: ;   {poll_return}
+  0x00007fdb508f3fc4: 493b a750 | 0400 000f | 8784 0600 | 00c3 488b | 9424 c000 | 0000 488b | 8c24 0801 | 0000 488b 
+  0x00007fdb508f3fe4: b424 1001 | 0000 0f1f 
+
+  0x00007fdb508f3fec: ;   {optimized virtual_call}
+  0x00007fdb508f3fec: 4400 00e8 
+
+  0x00007fdb508f3ff0: ; ImmutableOopMap {[176]=Oop }
+                      ;*invokevirtual invokeBasic {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@20
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@55 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f3ff0: 0c44 b2ff 
+
+  0x00007fdb508f3ff4: ;   {other}
+  0x00007fdb508f3ff4: 0f1f 8400 | e406 0008 | 4881 c470 | 0100 005d 
+
+  0x00007fdb508f4004: ;   {poll_return}
+  0x00007fdb508f4004: 493b a750 | 0400 000f | 875a 0600 | 00c3 488b | 9424 c000 | 0000 488b | 8c24 f000 | 0000 4c8b 
+  0x00007fdb508f4024: 8424 f800 | 0000 488b | b424 0001 | 0000 0f1f 
+
+  0x00007fdb508f4034: ;   {optimized virtual_call}
+  0x00007fdb508f4034: 4400 00e8 
+
+  0x00007fdb508f4038: ; ImmutableOopMap {[176]=Oop }
+                      ;*invokevirtual invokeBasic {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae4110000::invokeExact_MT@22
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@72 (line 155)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f4038: c4b4 b7ff 
+
+  0x00007fdb508f403c: ;   {other}
+  0x00007fdb508f403c: 0f1f 8400 | 2c07 0009 | 4881 c470 | 0100 005d 
+
+  0x00007fdb508f404c: ;   {poll_return}
+  0x00007fdb508f404c: 493b a750 | 0400 000f | 8728 0600 | 00c3 488b | 9424 c000 | 0000 488b | 8c24 d000 | 0000 4c8b 
+  0x00007fdb508f406c: 8424 d800 | 0000 4c8b | 8c24 e000 | 0000 488b | b424 e800 | 0000 0f1f 
+
+  0x00007fdb508f4084: ;   {optimized virtual_call}
+  0x00007fdb508f4084: 4400 00e8 
+
+  0x00007fdb508f4088: ; ImmutableOopMap {[176]=Oop }
+                      ;*invokevirtual invokeBasic {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae410d000::invokeExact_MT@24
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@92 (line 156)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f4088: f4a2 95ff 
+
+  0x00007fdb508f408c: ;   {other}
+  0x00007fdb508f408c: 0f1f 8400 | 7c07 000a | 4881 c470 | 0100 005d 
+
+  0x00007fdb508f409c: ;   {poll_return}
+  0x00007fdb508f409c: 493b a750 | 0400 000f | 87ee 0500 | 00c3 488b | 8c24 b800 | 0000 488b | 9424 c000 | 0000 488b 
+  0x00007fdb508f40bc: b424 c800 | 0000 0f1f 
+
+  0x00007fdb508f40c4: ;   {optimized virtual_call}
+  0x00007fdb508f40c4: 4400 00e8 
+
+  0x00007fdb508f40c8: ; ImmutableOopMap {[176]=Oop }
+                      ;*invokevirtual invokeBasic {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@20
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@104 (line 157)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f40c8: b4a2 95ff 
+
+  0x00007fdb508f40cc: ;   {other}
+  0x00007fdb508f40cc: 0f1f 8400 | bc07 000b | 4881 c470 | 0100 005d 
+
+  0x00007fdb508f40dc: ;   {poll_return}
+  0x00007fdb508f40dc: 493b a750 | 0400 000f | 87c4 0500 
+
+  0x00007fdb508f40e8: ;   {oop(a 'java/lang/invoke/MethodType'{0x0000000087ef2e48} = (Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f40e8: 00c3 48ba | 482e ef87 | 0000 0000 
+
+  0x00007fdb508f40f4: ;   {static_call}
+  0x00007fdb508f40f4: 488b f3e8 
+
+  0x00007fdb508f40f8: ; ImmutableOopMap {[176]=Oop [192]=Oop [280]=Oop }
+                      ;*invokestatic newWrongMethodTypeException {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@12 (line 531)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@41 (line 153)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f40f8: 84a8 95ff 
+
+  0x00007fdb508f40fc: ;   {other}
+  0x00007fdb508f40fc: 0f1f 8400 | ec07 000c 
+
+  0x00007fdb508f4104: ; implicit exception: dispatches to 0x00007fdb508f46c3
+                      ; ImmutableOopMap {rax=Oop [176]=Oop [192]=Oop [280]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@41 (line 153)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {section_word}
+  0x00007fdb508f4104: 483b 0048 | ba07 418f | 50db 7f00 
+
+  0x00007fdb508f4110: ;   {runtime_call handle_exception_nofpu Runtime1 stub}
+  0x00007fdb508f4110: 00e8 ea04 
+
+  0x00007fdb508f4114: ;   {oop(a 'java/lang/invoke/MethodType'{0x0000000087ef2f78} = (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f4114: a1ff 9048 | ba78 2fef | 8700 0000 | 0048 8bf0 
+
+  0x00007fdb508f4124: ;   {static_call}
+  0x00007fdb508f4124: 6666 90e8 
+
+  0x00007fdb508f4128: ; ImmutableOopMap {[176]=Oop [192]=Oop [264]=Oop [272]=Oop }
+                      ;*invokestatic newWrongMethodTypeException {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@12 (line 531)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@55 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f4128: 54a8 95ff 
+
+  0x00007fdb508f412c: ;   {other}
+  0x00007fdb508f412c: 0f1f 8400 | 1c08 000e 
+
+  0x00007fdb508f4134: ; implicit exception: dispatches to 0x00007fdb508f46c8
+                      ; ImmutableOopMap {rax=Oop [176]=Oop [192]=Oop [264]=Oop [272]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@55 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {section_word}
+  0x00007fdb508f4134: 483b 0048 | ba37 418f | 50db 7f00 
+
+  0x00007fdb508f4140: ;   {runtime_call handle_exception_nofpu Runtime1 stub}
+  0x00007fdb508f4140: 00e8 ba04 
+
+  0x00007fdb508f4144: ;   {oop(a 'java/lang/invoke/MethodType'{0x0000000087ef3178} = (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f4144: a1ff 9048 | b978 31ef | 8700 0000 | 0048 8bf2 
+
+  0x00007fdb508f4154: ;   {static_call}
+  0x00007fdb508f4154: 488b d1e8 
+
+  0x00007fdb508f4158: ; ImmutableOopMap {[176]=Oop [192]=Oop [240]=Oop [248]=Oop [256]=Oop }
+                      ;*invokestatic newWrongMethodTypeException {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@12 (line 531)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae4110000::invokeExact_MT@11
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@72 (line 155)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f4158: 24a8 95ff 
+
+  0x00007fdb508f415c: ;   {other}
+  0x00007fdb508f415c: 0f1f 8400 | 4c08 0010 
+
+  0x00007fdb508f4164: ; implicit exception: dispatches to 0x00007fdb508f46cd
+                      ; ImmutableOopMap {rax=Oop [176]=Oop [192]=Oop [240]=Oop [248]=Oop [256]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae4110000::invokeExact_MT@11
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@72 (line 155)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {section_word}
+  0x00007fdb508f4164: 483b 0048 | ba67 418f | 50db 7f00 
+
+  0x00007fdb508f4170: ;   {runtime_call handle_exception_nofpu Runtime1 stub}
+  0x00007fdb508f4170: 00e8 8a04 
+
+  0x00007fdb508f4174: ;   {oop(a 'java/lang/invoke/MethodType'{0x0000000087ef3380} = (Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f4174: a1ff 9049 | b880 33ef | 8700 0000 | 0048 8bf1 
+
+  0x00007fdb508f4184: ;   {static_call}
+  0x00007fdb508f4184: 498b d0e8 
+
+  0x00007fdb508f4188: ; ImmutableOopMap {[176]=Oop [192]=Oop [208]=Oop [216]=Oop [224]=Oop [232]=Oop }
+                      ;*invokestatic newWrongMethodTypeException {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@12 (line 531)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae410d000::invokeExact_MT@11
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@92 (line 156)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f4188: f4a7 95ff 
+
+  0x00007fdb508f418c: ;   {other}
+  0x00007fdb508f418c: 0f1f 8400 | 7c08 0012 
+
+  0x00007fdb508f4194: ; implicit exception: dispatches to 0x00007fdb508f46d2
+                      ; ImmutableOopMap {rax=Oop [176]=Oop [192]=Oop [208]=Oop [216]=Oop [224]=Oop [232]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae410d000::invokeExact_MT@11
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@92 (line 156)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {section_word}
+  0x00007fdb508f4194: 483b 0048 | ba97 418f | 50db 7f00 
+
+  0x00007fdb508f41a0: ;   {runtime_call handle_exception_nofpu Runtime1 stub}
+  0x00007fdb508f41a0: 00e8 5a04 
+
+  0x00007fdb508f41a4: ;   {oop(a 'java/lang/invoke/MethodType'{0x00000000ffd10fa8} = (Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;)}
+  0x00007fdb508f41a4: a1ff 9048 | baa8 0fd1 | ff00 0000 | 0048 8bf3 
+
+  0x00007fdb508f41b4: ;   {static_call}
+  0x00007fdb508f41b4: 6666 90e8 
+
+  0x00007fdb508f41b8: ; ImmutableOopMap {[176]=Oop [184]=Oop [192]=Oop [200]=Oop }
+                      ;*invokestatic newWrongMethodTypeException {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@12 (line 531)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@104 (line 157)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f41b8: c4a7 95ff 
+
+  0x00007fdb508f41bc: ;   {other}
+  0x00007fdb508f41bc: 0f1f 8400 | ac08 0014 
+
+  0x00007fdb508f41c4: ; implicit exception: dispatches to 0x00007fdb508f46d7
+                      ; ImmutableOopMap {rax=Oop [176]=Oop [184]=Oop [192]=Oop [200]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@104 (line 157)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {section_word}
+  0x00007fdb508f41c4: 483b 0048 | bac7 418f | 50db 7f00 
+
+  0x00007fdb508f41d0: ;   {runtime_call handle_exception_nofpu Runtime1 stub}
+  0x00007fdb508f41d0: 00e8 2a04 | a1ff 9049 | 8b87 0005 | 0000 4d33 | d24d 8997 | 0005 0000 | 4d33 d24d | 8997 0805 
+  0x00007fdb508f41f0: ;   {oop(a 'java/lang/Class'{0x00000000ffebb370} = 'jdk/internal/reflect/DirectMethodHandleAccessor')}
+  0x00007fdb508f41f0: 0000 48be | 70b3 ebff | 0000 0000 | 488b d048 | 8984 2420 
+
+  0x00007fdb508f4204: ;   {static_call}
+  0x00007fdb508f4204: 0100 00e8 
+
+  0x00007fdb508f4208: ; ImmutableOopMap {[288]=Oop }
+                      ;*invokestatic isIllegalArgument {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::isIllegalArgument@3 (line 191)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@58 (line 112)
+  0x00007fdb508f4208: 74a7 95ff 
+
+  0x00007fdb508f420c: ;   {other}
+  0x00007fdb508f420c: 0f1f 8400 | fc08 0016 | 83e0 0185 | c00f 84fa | 0100 00e9 | 6d01 0000 | 498b 8700 | 0500 004d 
+  0x00007fdb508f422c: 33d2 4d89 | 9700 0500 | 004d 33d2 | 4d89 9708 
+
+  0x00007fdb508f423c: ;   {oop(a 'java/lang/Class'{0x00000000ffebb370} = 'jdk/internal/reflect/DirectMethodHandleAccessor')}
+  0x00007fdb508f423c: 0500 0048 | be70 b3eb | ff00 0000 | 0048 8bd0 | 4889 8424 | 2801 0000 
+
+  0x00007fdb508f4254: ;   {static_call}
+  0x00007fdb508f4254: 6666 90e8 
+
+  0x00007fdb508f4258: ; ImmutableOopMap {[296]=Oop }
+                      ;*invokestatic isIllegalArgument {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::isIllegalArgument@3 (line 191)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@30 (line 105)
+  0x00007fdb508f4258: 24a7 95ff 
+
+  0x00007fdb508f425c: ;   {other}
+  0x00007fdb508f425c: 0f1f 8400 | 4c09 0017 | 83e0 0185 | c00f 848a 
+
+  0x00007fdb508f426c: ;   {metadata('java/lang/IllegalArgumentException')}
+  0x00007fdb508f426c: 0000 0048 | bad0 a706 | e3da 7f00 | 0049 8b87 | b801 0000 | 488d 7828 | 493b bfc8 | 0100 000f 
+  0x00007fdb508f428c: 874b 0400 | 0049 89bf | b801 0000 | 48c7 0001 | 0000 0048 | 8bca 49ba | 0000 00e3 | da7f 0000 
+  0x00007fdb508f42ac: 492b ca89 | 4808 4833 | c989 480c | 4833 c948 | 8948 1048 | 8948 1848 
+
+  0x00007fdb508f42c4: ;   {oop("argument type mismatch"{0x00000000ffe087d0})}
+  0x00007fdb508f42c4: 8948 2048 | bad0 87e0 | ff00 0000 | 0048 8bf0 | 4889 8424 | 3001 0000 
+
+  0x00007fdb508f42dc: ;   {optimized virtual_call}
+  0x00007fdb508f42dc: 6666 90e8 
+
+  0x00007fdb508f42e0: ; ImmutableOopMap {[304]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@42 (line 107)
+  0x00007fdb508f42e0: 9ca0 95ff 
+
+  0x00007fdb508f42e4: ;   {other}
+  0x00007fdb508f42e4: 0f1f 8400 | d409 0018 | 488b 8424 | 3001 0000 | e95d 0400 | 0048 8b9c | 2428 0100 
+
+  0x00007fdb508f4300: ;   {metadata('java/lang/reflect/InvocationTargetException')}
+  0x00007fdb508f4300: 0048 ba18 | 2c04 e4da | 7f00 0080 | ba31 0100 | 0004 0f85 | d603 0000 | 498b 87b8 | 0100 0048 
+  0x00007fdb508f4320: 8d78 2849 | 3bbf c801 | 0000 0f87 | be03 0000 | 4989 bfb8 | 0100 0048 | c700 0100 | 0000 488b 
+  0x00007fdb508f4340: ca49 ba00 | 0000 e3da | 7f00 0049 | 2bca 8948 | 0848 33c9 | 8948 0c48 | 33c9 4889 | 4810 4889 
+  0x00007fdb508f4360: 4818 4889 | 4820 488b | d348 8bf0 | 4889 8424 | 3801 0000 
+
+  0x00007fdb508f4374: ;   {optimized virtual_call}
+  0x00007fdb508f4374: 6666 90e8 
+
+  0x00007fdb508f4378: ; ImmutableOopMap {[312]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@51 (line 109)
+  0x00007fdb508f4378: 04a0 95ff 
+
+  0x00007fdb508f437c: ;   {other}
+  0x00007fdb508f437c: 0f1f 8400 | 6c0a 0019 | 488b 8424 | 3801 0000 | e9c5 0300 
+
+  0x00007fdb508f4390: ;   {metadata('java/lang/IllegalArgumentException')}
+  0x00007fdb508f4390: 0048 bad0 | a706 e3da | 7f00 0049 | 8b87 b801 | 0000 488d | 7828 493b | bfc8 0100 | 000f 8748 
+  0x00007fdb508f43b0: 0300 0049 | 89bf b801 | 0000 48c7 | 0001 0000 | 0048 8bca | 49ba 0000 | 00e3 da7f | 0000 492b 
+  0x00007fdb508f43d0: ca89 4808 | 4833 c989 | 480c 4833 | c948 8948 | 1048 8948 | 1848 8948 | 2048 8b94 | 2420 0100 
+  0x00007fdb508f43f0: 0048 8bf0 | 4889 8424 | 4001 0000 
+
+  0x00007fdb508f43fc: ;   {optimized virtual_call}
+  0x00007fdb508f43fc: 6666 90e8 
+
+  0x00007fdb508f4400: ; ImmutableOopMap {[320]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@69 (line 113)
+  0x00007fdb508f4400: 7c9f 95ff 
+
+  0x00007fdb508f4404: ;   {other}
+  0x00007fdb508f4404: 0f1f 8400 | f40a 001a | 488b 8424 | 4001 0000 | e93d 0300 | 0048 8b9c | 2420 0100 
+
+  0x00007fdb508f4420: ;   {metadata('java/lang/reflect/InvocationTargetException')}
+  0x00007fdb508f4420: 0048 ba18 | 2c04 e4da | 7f00 0080 | ba31 0100 | 0004 0f85 | d502 0000 | 498b 87b8 | 0100 0048 
+  0x00007fdb508f4440: 8d78 2849 | 3bbf c801 | 0000 0f87 | bd02 0000 | 4989 bfb8 | 0100 0048 | c700 0100 | 0000 488b 
+  0x00007fdb508f4460: ca49 ba00 | 0000 e3da | 7f00 0049 | 2bca 8948 | 0848 33c9 | 8948 0c48 | 33c9 4889 | 4810 4889 
+  0x00007fdb508f4480: 4818 4889 | 4820 488b | d348 8bf0 | 4889 8424 | 4801 0000 
+
+  0x00007fdb508f4494: ;   {optimized virtual_call}
+  0x00007fdb508f4494: 6666 90e8 
+
+  0x00007fdb508f4498: ; ImmutableOopMap {[328]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@78 (line 115)
+  0x00007fdb508f4498: e49e 95ff 
+
+  0x00007fdb508f449c: ;   {other}
+  0x00007fdb508f449c: 0f1f 8400 | 8c0b 001b | 488b 8424 | 4801 0000 | e9a5 0200 
+
+  0x00007fdb508f44b0: ;   {metadata('java/lang/IllegalArgumentException')}
+  0x00007fdb508f44b0: 0048 bad0 | a706 e3da | 7f00 0049 | 8b87 b801 | 0000 488d | 7828 493b | bfc8 0100 | 000f 8747 
+  0x00007fdb508f44d0: 0200 0049 | 89bf b801 | 0000 48c7 | 0001 0000 | 0048 8bca | 49ba 0000 | 00e3 da7f | 0000 492b 
+  0x00007fdb508f44f0: ca89 4808 | 4833 c989 | 480c 4833 | c948 8948 | 1048 8948 | 1848 8948 
+
+  0x00007fdb508f4508: ;   {oop("object is not an instance of declaring class"{0x00000000ffe469b8})}
+  0x00007fdb508f4508: 2048 bab8 | 69e4 ff00 | 0000 0048 | 8bf0 4889 | 8424 5001 
+
+  0x00007fdb508f451c: ;   {optimized virtual_call}
+  0x00007fdb508f451c: 0000 90e8 
+
+  0x00007fdb508f4520: ; ImmutableOopMap {[176]=Oop [184]=Oop [192]=Oop [336]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::checkReceiver@20 (line 197)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@9 (line 99)
+  0x00007fdb508f4520: 5c9e 95ff 
+
+  0x00007fdb508f4524: ;   {other}
+  0x00007fdb508f4524: 0f1f 8400 | 140c 001c | 488b 8424 | 5001 0000 | e91d 0200 | 0049 8b87 | 0005 0000 | 4d33 d24d 
+  0x00007fdb508f4544: 8997 0005 | 0000 4d33 | d24d 8997 | 0805 0000 
+
+  0x00007fdb508f4554: ;   {metadata('java/lang/reflect/InvocationTargetException')}
+  0x00007fdb508f4554: 488b d848 | ba18 2c04 | e4da 7f00 | 0080 ba31 | 0100 0004 | 0f85 be01 | 0000 498b | 87b8 0100 
+  0x00007fdb508f4574: 0048 8d78 | 2849 3bbf | c801 0000 | 0f87 a601 | 0000 4989 | bfb8 0100 | 0048 c700 | 0100 0000 
+  0x00007fdb508f4594: 488b ca49 | ba00 0000 | e3da 7f00 | 0049 2bca | 8948 0848 | 33c9 8948 | 0c48 33c9 | 4889 4810 
+  0x00007fdb508f45b4: 4889 4818 | 4889 4820 | 488b d348 | 8bf0 4889 | 8424 5801 | 0000 0f1f 
+
+  0x00007fdb508f45cc: ;   {optimized virtual_call}
+  0x00007fdb508f45cc: 4400 00e8 
+
+  0x00007fdb508f45d0: ; ImmutableOopMap {[344]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@88 (line 118)
+  0x00007fdb508f45d0: ac9d 95ff 
+
+  0x00007fdb508f45d4: ;   {other}
+  0x00007fdb508f45d4: 0f1f 8400 | c40c 001d | 488b 8424 | 5801 0000 | e96d 0100 
+
+  0x00007fdb508f45e8: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f45e8: 00e8 92d4 
+
+  0x00007fdb508f45ec: ; ImmutableOopMap {rsi=Oop rdx=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop }
+                      ;*invokevirtual getClass {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::checkReceiver@5 (line 196)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@9 (line 99)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f45ec: a0ff e88d 
+
+  0x00007fdb508f45f0: ; ImmutableOopMap {rsi=Oop rdx=Oop rdi=Oop rbx=Oop [176]=Oop [184]=Oop [192]=Oop }
+                      ;*invokevirtual isAssignableFrom {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::checkReceiver@8 (line 196)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@9 (line 99)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f45f0: d4a0 ffe8 
+
+  0x00007fdb508f45f4: ; ImmutableOopMap {rsi=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop [200]=Oop }
+                      ;*invokevirtual type {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@1 (line 529)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@104 (line 157)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f45f4: 88d4 a0ff 
+
+  0x00007fdb508f45f8: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f45f8: e883 d4a0 
+
+  0x00007fdb508f45fc: ; ImmutableOopMap {rsi=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop [200]=Oop }
+                      ;*getfield customized {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkCustomized@12 (line 626)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@14
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@104 (line 157)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call predicate_failed_trap Runtime1 stub}
+  0x00007fdb508f45fc: ffe8 7e3e 
+
+  0x00007fdb508f4600: ; ImmutableOopMap {rsi=Oop rcx=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop [232]=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@85 (line 156)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call predicate_failed_trap Runtime1 stub}
+  0x00007fdb508f4600: a1ff e879 
+
+  0x00007fdb508f4604: ; ImmutableOopMap {rsi=Oop rcx=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop [232]=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@85 (line 156)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4604: 3ea1 ffe8 
+
+  0x00007fdb508f4608: ; ImmutableOopMap {rsi=Oop rdi=Oop rbx=Oop rax=Oop rdx=Oop [176]=Oop [192]=Oop [208]=Oop [216]=Oop [224]=Oop [232]=Oop }
+                      ;*invokevirtual type {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@1 (line 529)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae410d000::invokeExact_MT@11
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@92 (line 156)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f4608: 74d4 a0ff 
+
+  0x00007fdb508f460c: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f460c: e86f d4a0 
+
+  0x00007fdb508f4610: ; ImmutableOopMap {rsi=Oop rdi=Oop rbx=Oop rax=Oop rdx=Oop [176]=Oop [192]=Oop [208]=Oop [216]=Oop [224]=Oop [232]=Oop }
+                      ;*getfield customized {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkCustomized@12 (line 626)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae410d000::invokeExact_MT@15
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@92 (line 156)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call predicate_failed_trap Runtime1 stub}
+  0x00007fdb508f4610: ffe8 6a3e 
+
+  0x00007fdb508f4614: ; ImmutableOopMap {rsi=Oop rcx=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop [256]=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@68 (line 155)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call predicate_failed_trap Runtime1 stub}
+  0x00007fdb508f4614: a1ff e865 
+
+  0x00007fdb508f4618: ; ImmutableOopMap {rsi=Oop rcx=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop [256]=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@68 (line 155)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4618: 3ea1 ffe8 
+
+  0x00007fdb508f461c: ; ImmutableOopMap {rsi=Oop rdi=Oop rbx=Oop rax=Oop [176]=Oop [192]=Oop [240]=Oop [248]=Oop [256]=Oop }
+                      ;*invokevirtual type {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@1 (line 529)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae4110000::invokeExact_MT@11
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@72 (line 155)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f461c: 60d4 a0ff 
+
+  0x00007fdb508f4620: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4620: e85b d4a0 
+
+  0x00007fdb508f4624: ; ImmutableOopMap {rsi=Oop rdi=Oop rbx=Oop rax=Oop [176]=Oop [192]=Oop [240]=Oop [248]=Oop [256]=Oop }
+                      ;*getfield customized {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkCustomized@12 (line 626)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae4110000::invokeExact_MT@15
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@72 (line 155)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4624: ffe8 56d4 
+
+  0x00007fdb508f4628: ; ImmutableOopMap {rsi=Oop rcx=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop [272]=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@54 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4628: a0ff e851 
+
+  0x00007fdb508f462c: ; ImmutableOopMap {rsi=Oop rcx=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop [272]=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@54 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f462c: d4a0 ff48 | c704 2400 | 0000 0048 | 894c 2408 
+
+  0x00007fdb508f463c: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x00007fdb508f463c: e83f cba0 
+
+  0x00007fdb508f4640: ; ImmutableOopMap {rsi=Oop rcx=Oop rdi=Oop [176]=Oop [184]=Oop [192]=Oop [272]=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@54 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4640: ffe8 3ad4 
+
+  0x00007fdb508f4644: ; ImmutableOopMap {rsi=Oop rdi=Oop rbx=Oop [176]=Oop [192]=Oop [264]=Oop [272]=Oop }
+                      ;*invokevirtual type {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@1 (line 529)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@55 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4644: a0ff e835 
+
+  0x00007fdb508f4648: ; ImmutableOopMap {rsi=Oop rdi=Oop rbx=Oop [176]=Oop [192]=Oop [264]=Oop [272]=Oop }
+                      ;*getfield customized {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkCustomized@12 (line 626)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@14
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@55 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4648: d4a0 ffe8 
+
+  0x00007fdb508f464c: ; ImmutableOopMap {rsi=Oop rdi=Oop [176]=Oop [192]=Oop [280]=Oop }
+                      ;*invokevirtual type {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.invoke.Invokers::checkExactType@1 (line 529)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@41 (line 153)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f464c: 30d4 a0ff 
+
+  0x00007fdb508f4650: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4650: e82b d4a0 
+
+  0x00007fdb508f4654: ; ImmutableOopMap {rsi=Oop rdi=Oop [176]=Oop [192]=Oop [280]=Oop }
+                      ;*getfield customized {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkCustomized@12 (line 626)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@14
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@41 (line 153)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {internal_word}
+  0x00007fdb508f4654: ff49 bac4 | 3f8f 50db | 7f00 004d | 8997 6804 
+
+  0x00007fdb508f4664: ;   {runtime_call SafepointBlob}
+  0x00007fdb508f4664: 0000 e995 
+
+  0x00007fdb508f4668: ;   {internal_word}
+  0x00007fdb508f4668: 0996 ff49 | ba04 408f | 50db 7f00 | 004d 8997 | 6804 0000 
+
+  0x00007fdb508f467c: ;   {runtime_call SafepointBlob}
+  0x00007fdb508f467c: e97f 0996 
+
+  0x00007fdb508f4680: ;   {internal_word}
+  0x00007fdb508f4680: ff49 ba4c | 408f 50db | 7f00 004d | 8997 6804 
+
+  0x00007fdb508f4690: ;   {runtime_call SafepointBlob}
+  0x00007fdb508f4690: 0000 e969 
+
+  0x00007fdb508f4694: ;   {internal_word}
+  0x00007fdb508f4694: 0996 ff49 | ba9c 408f | 50db 7f00 | 004d 8997 | 6804 0000 
+
+  0x00007fdb508f46a8: ;   {runtime_call SafepointBlob}
+  0x00007fdb508f46a8: e953 0996 
+
+  0x00007fdb508f46ac: ;   {internal_word}
+  0x00007fdb508f46ac: ff49 badc | 408f 50db | 7f00 004d | 8997 6804 
+
+  0x00007fdb508f46bc: ;   {runtime_call SafepointBlob}
+  0x00007fdb508f46bc: 0000 e93d 
+
+  0x00007fdb508f46c0: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f46c0: 0996 ffe8 
+
+  0x00007fdb508f46c4: ; ImmutableOopMap {rax=Oop [176]=Oop [192]=Oop [280]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@41 (line 153)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f46c4: b8d3 a0ff 
+
+  0x00007fdb508f46c8: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f46c8: e8b3 d3a0 
+
+  0x00007fdb508f46cc: ; ImmutableOopMap {rax=Oop [176]=Oop [192]=Oop [264]=Oop [272]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@55 (line 154)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f46cc: ffe8 aed3 
+
+  0x00007fdb508f46d0: ; ImmutableOopMap {rax=Oop [176]=Oop [192]=Oop [240]=Oop [248]=Oop [256]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae4110000::invokeExact_MT@11
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@72 (line 155)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f46d0: a0ff e8a9 
+
+  0x00007fdb508f46d4: ; ImmutableOopMap {rax=Oop [176]=Oop [192]=Oop [208]=Oop [216]=Oop [224]=Oop [232]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.LambdaForm$MH/0x00007fdae410d000::invokeExact_MT@11
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@92 (line 156)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f46d4: d3a0 ffe8 
+
+  0x00007fdb508f46d8: ; ImmutableOopMap {rax=Oop [176]=Oop [184]=Oop [192]=Oop [200]=Oop }
+                      ;*athrow {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.lang.invoke.Invokers::checkExactType@15 (line 531)
+                      ; - java.lang.invoke.Invokers$Holder::invokeExact_MT@10
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invokeImpl@104 (line 157)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@23 (line 103)
+  0x00007fdb508f46d8: a4d3 a0ff 
+
+  0x00007fdb508f46dc: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x00007fdb508f46dc: 488b d2e8 
+
+  0x00007fdb508f46e0: ; ImmutableOopMap {}
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@36 (line 107)
+  0x00007fdb508f46e0: 1ce6 a0ff | e9de fbff 
+
+  0x00007fdb508f46e8: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f46e8: ffe8 92d3 
+
+  0x00007fdb508f46ec: ; ImmutableOopMap {rbx=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@46 (line 109)
+  0x00007fdb508f46ec: a0ff 488b 
+
+  0x00007fdb508f46f0: ;   {runtime_call fast_new_instance_init_check Runtime1 stub}
+  0x00007fdb508f46f0: d2e8 0ae9 
+
+  0x00007fdb508f46f4: ; ImmutableOopMap {rbx=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@46 (line 109)
+  0x00007fdb508f46f4: a0ff e96b | fcff ff48 
+
+  0x00007fdb508f46fc: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x00007fdb508f46fc: 8bd2 e8fd 
+
+  0x00007fdb508f4700: ; ImmutableOopMap {[288]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@64 (line 113)
+  0x00007fdb508f4700: e5a0 ffe9 | e1fc ffff 
+
+  0x00007fdb508f4708: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4708: e873 d3a0 
+
+  0x00007fdb508f470c: ; ImmutableOopMap {rbx=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@73 (line 115)
+  0x00007fdb508f470c: ff48 8bd2 
+
+  0x00007fdb508f4710: ;   {runtime_call fast_new_instance_init_check Runtime1 stub}
+  0x00007fdb508f4710: e8eb e8a0 
+
+  0x00007fdb508f4714: ; ImmutableOopMap {rbx=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@73 (line 115)
+  0x00007fdb508f4714: ffe9 6cfd | ffff 488b 
+
+  0x00007fdb508f471c: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x00007fdb508f471c: d2e8 dee5 
+
+  0x00007fdb508f4720: ; ImmutableOopMap {[176]=Oop [184]=Oop [192]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::checkReceiver@14 (line 197)
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@9 (line 99)
+  0x00007fdb508f4720: a0ff e9e2 
+
+  0x00007fdb508f4724: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb508f4724: fdff ffe8 
+
+  0x00007fdb508f4728: ; ImmutableOopMap {rbx=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@83 (line 118)
+  0x00007fdb508f4728: 54d3 a0ff 
+
+  0x00007fdb508f472c: ;   {runtime_call fast_new_instance_init_check Runtime1 stub}
+  0x00007fdb508f472c: 488b d2e8 
+
+  0x00007fdb508f4730: ; ImmutableOopMap {rbx=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - jdk.internal.reflect.DirectMethodHandleAccessor::invoke@83 (line 118)
+  0x00007fdb508f4730: cce8 a0ff | e983 feff | ff49 8b87 | 0005 0000 | 49c7 8700 | 0500 0000 | 0000 0049 | c787 0805 
+  0x00007fdb508f4750: 0000 0000 | 0000 4881 | c470 0100 
+
+  0x00007fdb508f475c: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x00007fdb508f475c: 005d e91d | c4a0 fff4 | f4f4 f4f4 
+[Stub Code]
+  0x00007fdb508f4768: ;   {no_reloc}
+  0x00007fdb508f4768: 0f1f 4400 
+
+  0x00007fdb508f476c: ;   {static_stub}
+  0x00007fdb508f476c: 0048 bb00 | 0000 0000 
+
+  0x00007fdb508f4774: ;   {runtime_call nmethod}
+  0x00007fdb508f4774: 0000 00e9 | fbff ffff 
+
+  0x00007fdb508f477c: ;   {static_stub}
+  0x00007fdb508f477c: 9048 bb00 | 0000 0000 
+
+  0x00007fdb508f4784: ;   {runtime_call nmethod}
+  0x00007fdb508f4784: 0000 00e9 | fbff ffff 
+
+  0x00007fdb508f478c: ;   {static_stub}
+  0x00007fdb508f478c: 9048 bb00 | 0000 0000 
+
+  0x00007fdb508f4794: ;   {runtime_call nmethod}
+  0x00007fdb508f4794: 0000 00e9 | fbff ffff 
+
+  0x00007fdb508f479c: ;   {static_stub}
+  0x00007fdb508f479c: 9048 bb00 | 0000 0000 
+
+  0x00007fdb508f47a4: ;   {runtime_call nmethod}
+  0x00007fdb508f47a4: 0000 00e9 | fbff ffff 
+
+  0x00007fdb508f47ac: ;   {static_stub}
+  0x00007fdb508f47ac: 9048 bb00 | 0000 0000 
+
+  0x00007fdb508f47b4: ;   {runtime_call nmethod}
+  0x00007fdb508f47b4: 0000 00e9 | fbff ffff 
+
+  0x00007fdb508f47bc: ;   {static_stub}
+  0x00007fdb508f47bc: 48bb 0000 | 0000 0000 
+
+  0x00007fdb508f47c4: ;   {runtime_call nmethod}
+  0x00007fdb508f47c4: 0000 e9fb 
+
+  0x00007fdb508f47c8: ;   {static_stub}
+  0x00007fdb508f47c8: ffff ff48 | bb00 0000 | 0000 0000 
+
+  0x00007fdb508f47d4: ;   {runtime_call nmethod}
+  0x00007fdb508f47d4: 00e9 fbff 
+
+  0x00007fdb508f47d8: ;   {static_stub}
+  0x00007fdb508f47d8: ffff 48bb | 0000 0000 | 0000 0000 
+
+  0x00007fdb508f47e4: ;   {runtime_call nmethod}
+  0x00007fdb508f47e4: e9fb ffff 
+
+  0x00007fdb508f47e8: ;   {static_stub}
+  0x00007fdb508f47e8: ff48 bb00 | 0000 0000 
+
+  0x00007fdb508f47f0: ;   {runtime_call nmethod}
+  0x00007fdb508f47f0: 0000 00e9 | fbff ffff 
+
+  0x00007fdb508f47f8: ;   {static_stub}
+  0x00007fdb508f47f8: 48bb 0000 | 0000 0000 
+
+  0x00007fdb508f4800: ;   {runtime_call nmethod}
+  0x00007fdb508f4800: 0000 e9fb 
+
+  0x00007fdb508f4804: ;   {static_stub}
+  0x00007fdb508f4804: ffff ff48 | bb00 0000 | 0000 0000 
+
+  0x00007fdb508f4810: ;   {runtime_call nmethod}
+  0x00007fdb508f4810: 00e9 fbff 
+
+  0x00007fdb508f4814: ;   {static_stub}
+  0x00007fdb508f4814: ffff 48bb | 0000 0000 | 0000 0000 
+
+  0x00007fdb508f4820: ;   {runtime_call nmethod}
+  0x00007fdb508f4820: e9fb ffff 
+
+  0x00007fdb508f4824: ;   {static_stub}
+  0x00007fdb508f4824: ff48 bb00 | 0000 0000 
+
+  0x00007fdb508f482c: ;   {runtime_call nmethod}
+  0x00007fdb508f482c: 0000 00e9 | fbff ffff 
+
+  0x00007fdb508f4834: ;   {static_stub}
+  0x00007fdb508f4834: 48bb 0000 | 0000 0000 
+
+  0x00007fdb508f483c: ;   {runtime_call nmethod}
+  0x00007fdb508f483c: 0000 e9fb 
+
+  0x00007fdb508f4840: ;   {static_stub}
+  0x00007fdb508f4840: ffff ff48 | bb00 0000 | 0000 0000 
+
+  0x00007fdb508f484c: ;   {runtime_call nmethod}
+  0x00007fdb508f484c: 00e9 fbff 
+
+  0x00007fdb508f4850: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x00007fdb508f4850: ffff e829 
+
+  0x00007fdb508f4854: ;   {external_word}
+  0x00007fdb508f4854: 08a1 ff48 | bfa6 0172 | 54db 7f00 | 0048 83e4 
+
+  0x00007fdb508f4864: ;   {runtime_call}
+  0x00007fdb508f4864: f0e8 f669 
+
+  0x00007fdb508f4868: ;   {section_word}
+  0x00007fdb508f4868: 8d03 f449 | ba6b 488f | 50db 7f00 
+
+  0x00007fdb508f4874: ;   {runtime_call DeoptimizationBlob}
+  0x00007fdb508f4874: 0041 52e9 | 24fa 95ff 
+[Deopt MH Handler Code]
+  0x00007fdb508f487c: ;   {section_word}
+  0x00007fdb508f487c: 49ba 7c48 | 8f50 db7f | 0000 4152 
+
+  0x00007fdb508f4888: ;   {runtime_call DeoptimizationBlob}
+  0x00007fdb508f4888: e913 fa95 | fff4 f4f4 
+[/MachCode]
+
+
+Compiled method (c1) 202024 3659       1       java.lang.reflect.Method::invoke (108 bytes)
+ total in heap  [0x00007fdb50372910,0x00007fdb50372f00] = 1520
+ relocation     [0x00007fdb50372a68,0x00007fdb50372af8] = 144
+ main code      [0x00007fdb50372b00,0x00007fdb50372d40] = 576
+ stub code      [0x00007fdb50372d40,0x00007fdb50372dd0] = 144
+ metadata       [0x00007fdb50372dd0,0x00007fdb50372dd8] = 8
+ scopes data    [0x00007fdb50372dd8,0x00007fdb50372e58] = 128
+ scopes pcs     [0x00007fdb50372e58,0x00007fdb50372ee8] = 144
+ dependencies   [0x00007fdb50372ee8,0x00007fdb50372ef0] = 8
+ nul chk table  [0x00007fdb50372ef0,0x00007fdb50372f00] = 16
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x00007fdae3045680} 'invoke' '(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;' in 'java/lang/reflect/Method'
+  # this:     rsi:rsi   = 'java/lang/reflect/Method'
+  # parm0:    rdx:rdx   = 'java/lang/Object'
+  # parm1:    rcx:rcx   = '[Ljava/lang/Object;'
+  #           [sp+0x90]  (sp of caller)
+  0x00007fdb50372b00: 448b 5608 | 49bb 0000 | 00e3 da7f | 0000 4d03 | d34c 3bd0 
+
+  0x00007fdb50372b14: ;   {runtime_call ic_miss_stub}
+  0x00007fdb50372b14: 0f85 66b5 | edff 660f | 1f44 0000 
+[Verified Entry Point]
+  0x00007fdb50372b20: 8984 2400 | c0fe ff55 | 4881 ec80 | 0000 0090 | 4181 7f20 | 0300 0000 
+
+  0x00007fdb50372b38: ;   {runtime_call StubRoutines (final stubs)}
+  0x00007fdb50372b38: 7405 e841 | 19ec ff48 | 8974 2448 | 4889 5424 | 5048 894c | 2458 488b | fe48 8bf7 
+
+  0x00007fdb50372b54: ;   {optimized virtual_call}
+  0x00007fdb50372b54: 6666 90e8 
+
+  0x00007fdb50372b58: ; ImmutableOopMap {[72]=Oop [80]=Oop [88]=Oop }
+                      ;*invokevirtual isCallerSensitive {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.reflect.Method::invoke@1 (line 561)
+  0x00007fdb50372b58: 841f 5400 
+
+  0x00007fdb50372b5c: ;   {other}
+  0x00007fdb50372b5c: 0f1f 8400 | 4c02 0000 | 488b 7424 | 480f be7e | 0c85 ff0f | 841b 0000 | 0085 c00f | 8513 0000 
+  0x00007fdb50372b7c: ;   {oop(nullptr)}
+  0x00007fdb50372b7c: 0048 bf00 | 0000 0000 | 0000 0089 | 4424 60e9 | 1c00 0000 | 8944 2460 
+
+  0x00007fdb50372b94: ;   {static_call}
+  0x00007fdb50372b94: 6666 90e8 
+
+  0x00007fdb50372b98: ; ImmutableOopMap {[72]=Oop [80]=Oop [88]=Oop }
+                      ;*invokestatic getCallerClass {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.reflect.Method::invoke@19 (line 564)
+  0x00007fdb50372b98: a4de 0a00 
+
+  0x00007fdb50372b9c: ;   {other}
+  0x00007fdb50372b9c: 0f1f 8400 | 8c02 0001 | 488b f848 | 8b74 2448 | 0fbe 560c | 85d2 0f84 | 0a00 0000 | 4889 7c24 
+  0x00007fdb50372bbc: 68e9 7700 | 0000 8b4e | 2444 8b4e | 2049 8bd1 | 83e2 0885 | d2ba 0000 | 0000 7405 | ba01 0000 
+  0x00007fdb50372bdc: 0083 e201 | 85d2 0f84 | 0f00 0000 
+
+  0x00007fdb50372be8: ;   {oop(nullptr)}
+  0x00007fdb50372be8: 49b8 0000 | 0000 0000 | 0000 e91d | 0000 0048 | 8b54 2450 
+
+  0x00007fdb50372bfc: ; implicit exception: dispatches to 0x00007fdb50372ce2
+  0x00007fdb50372bfc: 448b 4208 | 49ba 0000 | 00e3 da7f | 0000 4d03 | c24d 8b40 | 704d 8b00 | 488b d748 | 8bc6 488b 
+  0x00007fdb50372c1c: f048 897c | 2468 0f1f 
+
+  0x00007fdb50372c24: ;   {optimized virtual_call}
+  0x00007fdb50372c24: 4400 00e8 
+
+  0x00007fdb50372c28: ; ImmutableOopMap {[72]=Oop [80]=Oop [88]=Oop [104]=Oop }
+                      ;*invokevirtual checkAccess {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.reflect.Method::invoke@60 (line 571)
+  0x00007fdb50372c28: f4c0 5400 
+
+  0x00007fdb50372c2c: ;   {other}
+  0x00007fdb50372c2c: 0f1f 8400 | 1c03 0002 | 488b 7424 | 488b 7e4c | 4885 ff0f | 8512 0000 
+
+  0x00007fdb50372c44: ;   {optimized virtual_call}
+  0x00007fdb50372c44: 0066 90e8 
+
+  0x00007fdb50372c48: ; ImmutableOopMap {[80]=Oop [88]=Oop [104]=Oop }
+                      ;*invokevirtual acquireMethodAccessor {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.reflect.Method::invoke@75 (line 577)
+  0x00007fdb50372c48: 4501 0000 
+
+  0x00007fdb50372c4c: ;   {other}
+  0x00007fdb50372c4c: 0f1f 8400 | 3c03 0003 | 488b f88b | 4424 6085 | c00f 843f | 0000 004c | 8b44 2468 | 488b 5424 
+  0x00007fdb50372c6c: 5048 8b4c | 2458 488b | f748 b8ff | ffff ffff 
+
+  0x00007fdb50372c7c: ;   {virtual_call}
+  0x00007fdb50372c7c: ffff ffe8 
+
+  0x00007fdb50372c80: ; ImmutableOopMap {}
+                      ;*invokeinterface invoke {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.reflect.Method::invoke@90 (line 580)
+  0x00007fdb50372c80: fcb9 edff 
+
+  0x00007fdb50372c84: ;   {other}
+  0x00007fdb50372c84: 0f1f 8400 | 7403 0004 | 4881 c480 | 0000 005d 
+
+  0x00007fdb50372c94: ;   {poll_return}
+  0x00007fdb50372c94: 493b a750 | 0400 000f | 8746 0000 | 00c3 488b | 4c24 5848 | 8b54 2450 | 488b f766 | 0f1f 4400 
+  0x00007fdb50372cb4: 0048 b810 | c019 e3da 
+
+  0x00007fdb50372cbc: ;   {virtual_call}
+  0x00007fdb50372cbc: 7f00 00e8 
+
+  0x00007fdb50372cc0: ; ImmutableOopMap {}
+                      ;*invokeinterface invoke {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.reflect.Method::invoke@102 (line 580)
+  0x00007fdb50372cc0: dc0f 5800 
+
+  0x00007fdb50372cc4: ;   {other}
+  0x00007fdb50372cc4: 0f1f 8400 | b403 0005 | 4881 c480 | 0000 005d 
+
+  0x00007fdb50372cd4: ;   {poll_return}
+  0x00007fdb50372cd4: 493b a750 | 0400 000f | 871c 0000 
+
+  0x00007fdb50372ce0: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x00007fdb50372ce0: 00c3 e899 
+
+  0x00007fdb50372ce4: ; ImmutableOopMap {rdi=Oop rsi=Oop rcx=Oop rdx=Oop [72]=Oop [80]=Oop [88]=Oop }
+                      ;*invokevirtual getClass {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.reflect.Method::invoke@53 (line 572)
+                      ;   {internal_word}
+  0x00007fdb50372ce4: edf8 ff49 | ba94 2c37 | 50db 7f00 | 004d 8997 | 6804 0000 
+
+  0x00007fdb50372cf8: ;   {runtime_call SafepointBlob}
+  0x00007fdb50372cf8: e903 23ee 
+
+  0x00007fdb50372cfc: ;   {internal_word}
+  0x00007fdb50372cfc: ff49 bad4 | 2c37 50db | 7f00 004d | 8997 6804 
+
+  0x00007fdb50372d0c: ;   {runtime_call SafepointBlob}
+  0x00007fdb50372d0c: 0000 e9ed | 22ee ff49 | 8b87 0005 | 0000 49c7 | 8700 0500 | 0000 0000 | 0049 c787 | 0805 0000 
+  0x00007fdb50372d2c: 0000 0000 | 4881 c480 | 0000 005d 
+
+  0x00007fdb50372d38: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x00007fdb50372d38: e943 def8 | fff4 f4f4 
+[Stub Code]
+  0x00007fdb50372d40: ;   {no_reloc}
+  0x00007fdb50372d40: 0f1f 4400 
+
+  0x00007fdb50372d44: ;   {static_stub}
+  0x00007fdb50372d44: 0048 bb00 | 0000 0000 
+
+  0x00007fdb50372d4c: ;   {runtime_call nmethod}
+  0x00007fdb50372d4c: 0000 00e9 | fbff ffff 
+
+  0x00007fdb50372d54: ;   {static_stub}
+  0x00007fdb50372d54: 9048 bb00 | 0000 0000 
+
+  0x00007fdb50372d5c: ;   {runtime_call nmethod}
+  0x00007fdb50372d5c: 0000 00e9 | fbff ffff 
+
+  0x00007fdb50372d64: ;   {static_stub}
+  0x00007fdb50372d64: 48bb 0000 | 0000 0000 
+
+  0x00007fdb50372d6c: ;   {runtime_call nmethod}
+  0x00007fdb50372d6c: 0000 e9fb 
+
+  0x00007fdb50372d70: ;   {static_stub}
+  0x00007fdb50372d70: ffff ff48 | bb00 0000 | 0000 0000 
+
+  0x00007fdb50372d7c: ;   {runtime_call nmethod}
+  0x00007fdb50372d7c: 00e9 fbff 
+
+  0x00007fdb50372d80: ;   {static_stub}
+  0x00007fdb50372d80: ffff 48bb | 0000 0000 | 0000 0000 
+
+  0x00007fdb50372d8c: ;   {runtime_call nmethod}
+  0x00007fdb50372d8c: e9fb ffff 
+
+  0x00007fdb50372d90: ;   {static_stub}
+  0x00007fdb50372d90: ff48 bbf8 | 5a04 e3da 
+
+  0x00007fdb50372d98: ;   {runtime_call I2C/C2I adapters}
+  0x00007fdb50372d98: 7f00 00e9 | c3ff edff 
+[Exception Handler]
+  0x00007fdb50372da0: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x00007fdb50372da0: e8db 22f9 
+
+  0x00007fdb50372da4: ;   {external_word}
+  0x00007fdb50372da4: ff48 bfa6 | 0172 54db | 7f00 0048 
+
+  0x00007fdb50372db0: ;   {runtime_call}
+  0x00007fdb50372db0: 83e4 f0e8 | a884 e503 
+
+  0x00007fdb50372db8: ;   {section_word}
+  0x00007fdb50372db8: f449 bab9 | 2d37 50db | 7f00 0041 
+
+  0x00007fdb50372dc4: ;   {runtime_call DeoptimizationBlob}
+  0x00007fdb50372dc4: 52e9 d614 | eeff f4f4 | f4f4 f4f4 
+[/MachCode]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007fdab0007270, length=26, elements={
+0x00007fdb4c1381f0, 0x00007fdb4c139770, 0x00007fdb4c13af10, 0x00007fdb4c13c560,
+0x00007fdb4c13db10, 0x00007fdb4c13f1e0, 0x00007fdb4c16b950, 0x00007fdb4c16ea20,
+0x00007fdaac6e7d70, 0x00007fda9825de00, 0x00007fdaac6f32d0, 0x00007fdaac7fcae0,
+0x00007fdaac82c440, 0x00007fdaac833db0, 0x00007fdaac834950, 0x00007fdaac835a30,
+0x00007fdaac836c30, 0x00007fdaac838230, 0x00007fdaac839f80, 0x00007fdaac83b560,
+0x00007fdaac83cb70, 0x00007fdaac83e0c0, 0x00007fdaac83f610, 0x00007fdaac842400,
+0x00007fdaac848aa0, 0x00007fdb4c01a010
+}
+
+Java Threads: ( => current thread )
+  0x00007fdb4c1381f0 JavaThread "Reference Handler"          daemon [_thread_blocked, id=187477, stack(0x00007fdb40069000,0x00007fdb40169000) (1024K)]
+  0x00007fdb4c139770 JavaThread "Finalizer"                  daemon [_thread_blocked, id=187478, stack(0x00007fdb31900000,0x00007fdb31a00000) (1024K)]
+  0x00007fdb4c13af10 JavaThread "Signal Dispatcher"          daemon [_thread_blocked, id=187479, stack(0x00007fdb317ff000,0x00007fdb318ff000) (1024K)]
+  0x00007fdb4c13c560 JavaThread "Service Thread"             daemon [_thread_blocked, id=187480, stack(0x00007fdb316fe000,0x00007fdb317fe000) (1024K)]
+  0x00007fdb4c13db10 JavaThread "Monitor Deflation Thread"   daemon [_thread_blocked, id=187481, stack(0x00007fdb315fd000,0x00007fdb316fd000) (1024K)]
+  0x00007fdb4c13f1e0 JavaThread "C1 CompilerThread0"         daemon [_thread_blocked, id=187482, stack(0x00007fdb314fc000,0x00007fdb315fc000) (1024K)]
+  0x00007fdb4c16b950 JavaThread "Notification Thread"        daemon [_thread_blocked, id=187483, stack(0x00007fdb313fb000,0x00007fdb314fb000) (1024K)]
+  0x00007fdb4c16ea20 JavaThread "Common-Cleaner"             daemon [_thread_blocked, id=187484, stack(0x00007fdb312fa000,0x00007fdb313fa000) (1024K)]
+  0x00007fdaac6e7d70 JavaThread "Catalina-utility-1"                [_thread_blocked, id=187537, stack(0x00007fdb30bf3000,0x00007fdb30cf3000) (1024K)]
+  0x00007fda9825de00 JavaThread "Catalina-utility-2"                [_thread_blocked, id=187538, stack(0x00007fdb30af2000,0x00007fdb30bf2000) (1024K)]
+  0x00007fdaac6f32d0 JavaThread "container-0"                       [_thread_blocked, id=187539, stack(0x00007fdb309f1000,0x00007fdb30af1000) (1024K)]
+  0x00007fdaac7fcae0 JavaThread "File Watcher"               daemon [_thread_blocked, id=187540, stack(0x00007fdb306b9000,0x00007fdb307b9000) (1024K)]
+  0x00007fdaac82c440 JavaThread "Live Reload Server"         daemon [_thread_in_native, id=187542, stack(0x00007fdb304b7000,0x00007fdb305b7000) (1024K)]
+  0x00007fdaac833db0 JavaThread "http-nio-8080-exec-1"       daemon [_thread_blocked, id=187545, stack(0x00007fdb305b8000,0x00007fdb306b8000) (1024K)]
+  0x00007fdaac834950 JavaThread "http-nio-8080-exec-2"       daemon [_thread_blocked, id=187546, stack(0x00007fdb303b6000,0x00007fdb304b6000) (1024K)]
+  0x00007fdaac835a30 JavaThread "http-nio-8080-exec-3"       daemon [_thread_blocked, id=187547, stack(0x00007fdb302b5000,0x00007fdb303b5000) (1024K)]
+  0x00007fdaac836c30 JavaThread "http-nio-8080-exec-4"       daemon [_thread_blocked, id=187548, stack(0x00007fdb301b4000,0x00007fdb302b4000) (1024K)]
+  0x00007fdaac838230 JavaThread "http-nio-8080-exec-5"       daemon [_thread_blocked, id=187549, stack(0x00007fdb300b3000,0x00007fdb301b3000) (1024K)]
+  0x00007fdaac839f80 JavaThread "http-nio-8080-exec-6"       daemon [_thread_blocked, id=187550, stack(0x00007fdadef00000,0x00007fdadf000000) (1024K)]
+=>0x00007fdaac83b560 JavaThread "http-nio-8080-exec-7"       daemon [_thread_in_native, id=187551, stack(0x00007fdadedff000,0x00007fdadeeff000) (1024K)]
+  0x00007fdaac83cb70 JavaThread "http-nio-8080-exec-8"       daemon [_thread_blocked, id=187552, stack(0x00007fdadecfe000,0x00007fdadedfe000) (1024K)]
+  0x00007fdaac83e0c0 JavaThread "http-nio-8080-exec-9"       daemon [_thread_blocked, id=187553, stack(0x00007fdadebfd000,0x00007fdadecfd000) (1024K)]
+  0x00007fdaac83f610 JavaThread "http-nio-8080-exec-10"      daemon [_thread_blocked, id=187554, stack(0x00007fdadeafc000,0x00007fdadebfc000) (1024K)]
+  0x00007fdaac842400 JavaThread "http-nio-8080-Poller"       daemon [_thread_in_native, id=187555, stack(0x00007fdade9fb000,0x00007fdadeafb000) (1024K)]
+  0x00007fdaac848aa0 JavaThread "http-nio-8080-Acceptor"     daemon [_thread_in_native, id=187556, stack(0x00007fdade8fa000,0x00007fdade9fa000) (1024K)]
+  0x00007fdb4c01a010 JavaThread "DestroyJavaVM"                     [_thread_blocked, id=187468, stack(0x00007fdb53300000,0x00007fdb53400000) (1024K)]
+Total: 26
+
+Other Threads:
+  0x00007fdb4c12e170 VMThread "VM Thread"                           [id=187476, stack(0x00007fdb4016a000,0x00007fdb4026a000) (1024K)]
+  0x00007fdb4c11cab0 WatcherThread "VM Periodic Task Thread"        [id=187475, stack(0x00007fdb4026b000,0x00007fdb4036b000) (1024K)]
+  0x00007fdb4c06f880 WorkerThread "GC Thread#0"                     [id=187470, stack(0x00007fdb40b74000,0x00007fdb40c74000) (1024K)]
+  0x00007fdad8006710 WorkerThread "GC Thread#1"                     [id=187509, stack(0x00007fdb310f8000,0x00007fdb311f8000) (1024K)]
+  0x00007fdad800e040 WorkerThread "GC Thread#2"                     [id=187519, stack(0x00007fdb30df5000,0x00007fdb30ef5000) (1024K)]
+  0x00007fdad80081e0 WorkerThread "GC Thread#3"                     [id=187520, stack(0x00007fdb30cf4000,0x00007fdb30df4000) (1024K)]
+  0x00007fdb4c07fed0 ConcurrentGCThread "G1 Main Marker"            [id=187471, stack(0x00007fdb40a73000,0x00007fdb40b73000) (1024K)]
+  0x00007fdb4c080e80 WorkerThread "G1 Conc#0"                       [id=187472, stack(0x00007fdb40972000,0x00007fdb40a72000) (1024K)]
+  0x00007fdb4c101260 ConcurrentGCThread "G1 Refine#0"               [id=187473, stack(0x00007fdb4046d000,0x00007fdb4056d000) (1024K)]
+  0x00007fdb4c102230 ConcurrentGCThread "G1 Service"                [id=187474, stack(0x00007fdb4036c000,0x00007fdb4046c000) (1024K)]
+Total: 10
+
+Threads with active compile tasks:
+Total: 0
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x0000000087e00000, size: 1922 MB, Compressed Oops mode: 32-bit
+
+CDS archive(s) mapped at: [0x00007fdae3000000-0x00007fdae3c9b000-0x00007fdae3c9b000), size 13217792, SharedBaseAddress: 0x00007fdae3000000, ArchiveRelocationMode: 1.
+Compressed class space mapped at: 0x00007fdae4000000-0x00007fdb24000000, reserved size: 1073741824
+Narrow klass base: 0x00007fdae3000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+
+GC Precious Log:
+ CardTable entry size: 512
+ Card Set container configuration: InlinePtr #cards 5 size 8 Array Of Cards #cards 12 size 40 Howl #buckets 4 coarsen threshold 1843 Howl Bitmap #cards 512 size 80 coarsen threshold 460 Card regions per heap region 1 cards per card region 2048
+ CPUs: 4 total, 4 available
+ Memory: 7684M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (32-bit)
+ Heap Region Size: 1M
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 122M
+ Heap Max Capacity: 1922M
+ Pre-touch: Disabled
+ Parallel Workers: 4
+ Concurrent Workers: 1
+ Concurrent Refinement Workers: 4
+ Periodic GC: Disabled
+
+Heap:
+ garbage-first heap   total 59392K, used 30133K [0x0000000087e00000, 0x0000000100000000)
+  region size 1024K, 21 young (21504K), 4 survivors (4096K)
+ Metaspace       used 29698K, committed 30272K, reserved 1114112K
+  class space    used 4096K, committed 4352K, reserved 1048576K
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, TAMS=top-at-mark-start, PB=parsable bottom
+|   0|0x0000000087e00000, 0x0000000087f00000, 0x0000000087f00000|100%| O|  |TAMS 0x0000000087e00000| PB 0x0000000087e00000| Untracked 
+|   1|0x0000000087f00000, 0x0000000088000000, 0x0000000088000000|100%| O|  |TAMS 0x0000000087f00000| PB 0x0000000087f00000| Untracked 
+|   2|0x0000000088000000, 0x0000000088100000, 0x0000000088100000|100%| O|  |TAMS 0x0000000088000000| PB 0x0000000088000000| Untracked 
+|   3|0x0000000088100000, 0x000000008810ea60, 0x0000000088200000|  5%| O|Cm|TAMS 0x0000000088100000| PB 0x0000000088100000| Complete 
+|   4|0x0000000088200000, 0x0000000088200000, 0x0000000088300000|  0%| F|  |TAMS 0x0000000088200000| PB 0x0000000088200000| Untracked 
+|   5|0x0000000088300000, 0x0000000088300000, 0x0000000088400000|  0%| F|  |TAMS 0x0000000088300000| PB 0x0000000088300000| Untracked 
+|   6|0x0000000088400000, 0x0000000088400000, 0x0000000088500000|  0%| F|  |TAMS 0x0000000088400000| PB 0x0000000088400000| Untracked 
+|   7|0x0000000088500000, 0x0000000088500000, 0x0000000088600000|  0%| F|  |TAMS 0x0000000088500000| PB 0x0000000088500000| Untracked 
+|   8|0x0000000088600000, 0x0000000088600000, 0x0000000088700000|  0%| F|  |TAMS 0x0000000088600000| PB 0x0000000088600000| Untracked 
+|   9|0x0000000088700000, 0x0000000088700000, 0x0000000088800000|  0%| F|  |TAMS 0x0000000088700000| PB 0x0000000088700000| Untracked 
+|  10|0x0000000088800000, 0x0000000088800000, 0x0000000088900000|  0%| F|  |TAMS 0x0000000088800000| PB 0x0000000088800000| Untracked 
+|  11|0x0000000088900000, 0x0000000088900000, 0x0000000088a00000|  0%| F|  |TAMS 0x0000000088900000| PB 0x0000000088900000| Untracked 
+|  12|0x0000000088a00000, 0x0000000088a00000, 0x0000000088b00000|  0%| F|  |TAMS 0x0000000088a00000| PB 0x0000000088a00000| Untracked 
+|  13|0x0000000088b00000, 0x0000000088b00000, 0x0000000088c00000|  0%| F|  |TAMS 0x0000000088b00000| PB 0x0000000088b00000| Untracked 
+|  14|0x0000000088c00000, 0x0000000088c00000, 0x0000000088d00000|  0%| F|  |TAMS 0x0000000088c00000| PB 0x0000000088c00000| Untracked 
+|  15|0x0000000088d00000, 0x0000000088d00000, 0x0000000088e00000|  0%| F|  |TAMS 0x0000000088d00000| PB 0x0000000088d00000| Untracked 
+|  16|0x0000000088e00000, 0x0000000088e00000, 0x0000000088f00000|  0%| F|  |TAMS 0x0000000088e00000| PB 0x0000000088e00000| Untracked 
+|  17|0x0000000088f00000, 0x0000000088f00000, 0x0000000089000000|  0%| F|  |TAMS 0x0000000088f00000| PB 0x0000000088f00000| Untracked 
+|  18|0x0000000089000000, 0x0000000089000000, 0x0000000089100000|  0%| F|  |TAMS 0x0000000089000000| PB 0x0000000089000000| Untracked 
+|  19|0x0000000089100000, 0x0000000089100000, 0x0000000089200000|  0%| F|  |TAMS 0x0000000089100000| PB 0x0000000089100000| Untracked 
+|  20|0x0000000089200000, 0x0000000089200000, 0x0000000089300000|  0%| F|  |TAMS 0x0000000089200000| PB 0x0000000089200000| Untracked 
+|  21|0x0000000089300000, 0x0000000089300000, 0x0000000089400000|  0%| F|  |TAMS 0x0000000089300000| PB 0x0000000089300000| Untracked 
+|  22|0x0000000089400000, 0x0000000089400000, 0x0000000089500000|  0%| F|  |TAMS 0x0000000089400000| PB 0x0000000089400000| Untracked 
+|  23|0x0000000089500000, 0x0000000089500000, 0x0000000089600000|  0%| F|  |TAMS 0x0000000089500000| PB 0x0000000089500000| Untracked 
+|  24|0x0000000089600000, 0x0000000089600000, 0x0000000089700000|  0%| F|  |TAMS 0x0000000089600000| PB 0x0000000089600000| Untracked 
+|  25|0x0000000089700000, 0x0000000089700000, 0x0000000089800000|  0%| F|  |TAMS 0x0000000089700000| PB 0x0000000089700000| Untracked 
+|  26|0x0000000089800000, 0x0000000089800000, 0x0000000089900000|  0%| F|  |TAMS 0x0000000089800000| PB 0x0000000089800000| Untracked 
+|  27|0x0000000089900000, 0x0000000089900000, 0x0000000089a00000|  0%| F|  |TAMS 0x0000000089900000| PB 0x0000000089900000| Untracked 
+|  28|0x0000000089a00000, 0x0000000089a58598, 0x0000000089b00000| 34%| E|  |TAMS 0x0000000089a00000| PB 0x0000000089a00000| Complete 
+|  29|0x0000000089b00000, 0x0000000089c00000, 0x0000000089c00000|100%| E|CS|TAMS 0x0000000089b00000| PB 0x0000000089b00000| Complete 
+|  30|0x0000000089c00000, 0x0000000089d00000, 0x0000000089d00000|100%| E|CS|TAMS 0x0000000089c00000| PB 0x0000000089c00000| Complete 
+|  31|0x0000000089d00000, 0x0000000089e00000, 0x0000000089e00000|100%| E|CS|TAMS 0x0000000089d00000| PB 0x0000000089d00000| Complete 
+|  32|0x0000000089e00000, 0x0000000089f00000, 0x0000000089f00000|100%| E|CS|TAMS 0x0000000089e00000| PB 0x0000000089e00000| Complete 
+|  33|0x0000000089f00000, 0x000000008a000000, 0x000000008a000000|100%| E|CS|TAMS 0x0000000089f00000| PB 0x0000000089f00000| Complete 
+|  34|0x000000008a000000, 0x000000008a100000, 0x000000008a100000|100%| E|CS|TAMS 0x000000008a000000| PB 0x000000008a000000| Complete 
+|  35|0x000000008a100000, 0x000000008a200000, 0x000000008a200000|100%| E|  |TAMS 0x000000008a100000| PB 0x000000008a100000| Complete 
+|  36|0x000000008a200000, 0x000000008a300000, 0x000000008a300000|100%| S|CS|TAMS 0x000000008a200000| PB 0x000000008a200000| Complete 
+|  37|0x000000008a300000, 0x000000008a400000, 0x000000008a400000|100%| S|CS|TAMS 0x000000008a300000| PB 0x000000008a300000| Complete 
+|  38|0x000000008a400000, 0x000000008a500000, 0x000000008a500000|100%| S|CS|TAMS 0x000000008a400000| PB 0x000000008a400000| Complete 
+|  39|0x000000008a500000, 0x000000008a58cae0, 0x000000008a600000| 54%| S|CS|TAMS 0x000000008a500000| PB 0x000000008a500000| Complete 
+|  43|0x000000008a900000, 0x000000008aa00000, 0x000000008aa00000|100%| E|CS|TAMS 0x000000008a900000| PB 0x000000008a900000| Complete 
+|  44|0x000000008aa00000, 0x000000008ab00000, 0x000000008ab00000|100%| E|CS|TAMS 0x000000008aa00000| PB 0x000000008aa00000| Complete 
+|  45|0x000000008ab00000, 0x000000008ac00000, 0x000000008ac00000|100%| E|CS|TAMS 0x000000008ab00000| PB 0x000000008ab00000| Complete 
+|  46|0x000000008ac00000, 0x000000008ad00000, 0x000000008ad00000|100%| E|CS|TAMS 0x000000008ac00000| PB 0x000000008ac00000| Complete 
+|  47|0x000000008ad00000, 0x000000008ae00000, 0x000000008ae00000|100%| E|CS|TAMS 0x000000008ad00000| PB 0x000000008ad00000| Complete 
+|  48|0x000000008ae00000, 0x000000008af00000, 0x000000008af00000|100%| E|CS|TAMS 0x000000008ae00000| PB 0x000000008ae00000| Complete 
+|  49|0x000000008af00000, 0x000000008b000000, 0x000000008b000000|100%| E|CS|TAMS 0x000000008af00000| PB 0x000000008af00000| Complete 
+|  50|0x000000008b000000, 0x000000008b100000, 0x000000008b100000|100%| E|CS|TAMS 0x000000008b000000| PB 0x000000008b000000| Complete 
+| 121|0x000000008f700000, 0x000000008f800000, 0x000000008f800000|100%| E|CS|TAMS 0x000000008f700000| PB 0x000000008f700000| Complete 
+|1913|0x00000000ff700000, 0x00000000ff7c5a80, 0x00000000ff800000| 77%| O|  |TAMS 0x00000000ff700000| PB 0x00000000ff700000| Untracked 
+|1914|0x00000000ff800000, 0x00000000ff900000, 0x00000000ff900000|100%| O|  |TAMS 0x00000000ff800000| PB 0x00000000ff800000| Untracked 
+|1915|0x00000000ff900000, 0x00000000ffa00000, 0x00000000ffa00000|100%| O|  |TAMS 0x00000000ff900000| PB 0x00000000ff900000| Untracked 
+|1916|0x00000000ffa00000, 0x00000000ffb00000, 0x00000000ffb00000|100%| O|  |TAMS 0x00000000ffa00000| PB 0x00000000ffa00000| Untracked 
+|1917|0x00000000ffb00000, 0x00000000ffc00000, 0x00000000ffc00000|100%| O|  |TAMS 0x00000000ffb00000| PB 0x00000000ffb00000| Untracked 
+|1918|0x00000000ffc00000, 0x00000000ffd00000, 0x00000000ffd00000|100%| O|  |TAMS 0x00000000ffc00000| PB 0x00000000ffc00000| Untracked 
+|1919|0x00000000ffd00000, 0x00000000ffe00000, 0x00000000ffe00000|100%| O|  |TAMS 0x00000000ffd00000| PB 0x00000000ffd00000| Untracked 
+|1920|0x00000000ffe00000, 0x00000000fff00000, 0x00000000fff00000|100%| O|  |TAMS 0x00000000ffe00000| PB 0x00000000ffe00000| Untracked 
+|1921|0x00000000fff00000, 0x00000000fff0c570, 0x0000000100000000|  4%| O|  |TAMS 0x00000000fff00000| PB 0x00000000fff00000| Untracked 
+
+Card table byte_map: [0x00007fdb42a7c000,0x00007fdb42e3d000] _byte_map_base: 0x00007fdb4263d000
+
+Marking Bits: (CMBitMap*) 0x00007fdb4c0703c0
+ Bits: [0x00007fdb40c74000, 0x00007fdb42a7c000)
+
+Polling page: 0x00007fdb54f39000
+
+Metaspace:
+
+Usage:
+  Non-class:     25,00 MB used.
+      Class:      4,00 MB used.
+       Both:     29,00 MB used.
+
+Virtual space:
+  Non-class space:       64,00 MB reserved,      25,31 MB ( 40%) committed,  1 nodes.
+      Class space:        1,00 GB reserved,       4,25 MB ( <1%) committed,  1 nodes.
+             Both:        1,06 GB reserved,      29,56 MB (  3%) committed. 
+
+Chunk freelists:
+   Non-Class:  6,58 MB
+       Class:  11,72 MB
+        Both:  18,30 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1,00 GB
+Initial GC threshold: 21,00 MB
+Current GC threshold: 35,12 MB
+CDS: on
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+ - use_allocation_guard: 0.
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 3.
+num_arena_births: 740.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 473.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 3.
+num_chunks_taken_from_freelist: 1891.
+num_chunk_merges: 3.
+num_chunk_splits: 1267.
+num_chunks_enlarged: 870.
+num_inconsistent_stats: 0.
+
+CodeCache: size=49152Kb used=6969Kb max_used=7193Kb free=42182Kb
+ bounds [0x00007fdb50200000, 0x00007fdb50910000, 0x00007fdb53200000]
+ total_blobs=4296, nmethods=3751, adapters=470, full_count=0
+Compilation: enabled, stopped_count=0, restarted_count=0
+
+Compilation events (20 events):
+Event: 201,809 Thread 0x00007fdb4c13f1e0 3747       1       java.nio.DirectByteBuffer::base (2 bytes)
+Event: 201,809 Thread 0x00007fdb4c13f1e0 nmethod 3747 0x00007fdb50357710 code [0x00007fdb503578a0, 0x00007fdb50357968]
+Event: 201,810 Thread 0x00007fdb4c13f1e0 3748       1       java.io.FileDescriptor$1::getAppend (5 bytes)
+Event: 201,810 Thread 0x00007fdb4c13f1e0 nmethod 3748 0x00007fdb50357410 code [0x00007fdb503575a0, 0x00007fdb50357668]
+Event: 201,810 Thread 0x00007fdb4c13f1e0 3749       1       java.io.FilterInputStream::close (8 bytes)
+Event: 201,810 Thread 0x00007fdb4c13f1e0 nmethod 3749 0x00007fdb50357110 code [0x00007fdb503572a0, 0x00007fdb50357390]
+Event: 201,811 Thread 0x00007fdb4c13f1e0 3750       1       org.springframework.http.HttpMethod::name (5 bytes)
+Event: 201,811 Thread 0x00007fdb4c13f1e0 nmethod 3750 0x00007fdb50356e10 code [0x00007fdb50356fa0, 0x00007fdb50357060]
+Event: 201,811 Thread 0x00007fdb4c13f1e0 3751       1       org.apache.tomcat.util.http.ValuesEnumerator::findNext (81 bytes)
+Event: 201,812 Thread 0x00007fdb4c13f1e0 nmethod 3751 0x00007fdb50356790 code [0x00007fdb50356940, 0x00007fdb50356bc0]
+Event: 201,812 Thread 0x00007fdb4c13f1e0 3752       1       org.apache.tomcat.util.http.ValuesEnumerator::hasMoreElements (13 bytes)
+Event: 201,812 Thread 0x00007fdb4c13f1e0 nmethod 3752 0x00007fdb50356490 code [0x00007fdb50356620, 0x00007fdb503566f0]
+Event: 201,812 Thread 0x00007fdb4c13f1e0 3753       1       org.springframework.util.LinkedCaseInsensitiveMap::removeEldestEntry (2 bytes)
+Event: 201,813 Thread 0x00007fdb4c13f1e0 nmethod 3753 0x00007fdb50356190 code [0x00007fdb50356320, 0x00007fdb503563e0]
+Event: 201,813 Thread 0x00007fdb4c13f1e0 3754       1       java.time.temporal.ValueRange::getMinimum (5 bytes)
+Event: 201,814 Thread 0x00007fdb4c13f1e0 nmethod 3754 0x00007fdb50355e90 code [0x00007fdb50356020, 0x00007fdb503560e0]
+Event: 201,814 Thread 0x00007fdb4c13f1e0 3755       1       java.time.temporal.ValueRange::getMaximum (5 bytes)
+Event: 201,814 Thread 0x00007fdb4c13f1e0 nmethod 3755 0x00007fdb50355b90 code [0x00007fdb50355d20, 0x00007fdb50355de0]
+Event: 201,815 Thread 0x00007fdb4c13f1e0 3756   !   1       java.io.FileOutputStream::write (47 bytes)
+Event: 201,815 Thread 0x00007fdb4c13f1e0 nmethod 3756 0x00007fdb50355690 code [0x00007fdb50355860, 0x00007fdb50355a18]
+
+GC Heap History (8 events):
+Event: 1,407 GC heap before
+{Heap before GC invocations=0 (full 0):
+ garbage-first heap   total 126976K, used 14385K [0x0000000087e00000, 0x0000000100000000)
+  region size 1024K, 13 young (13312K), 0 survivors (0K)
+ Metaspace       used 3939K, committed 4096K, reserved 1114112K
+  class space    used 515K, committed 576K, reserved 1048576K
+}
+Event: 1,417 GC heap after
+{Heap after GC invocations=1 (full 0):
+ garbage-first heap   total 126976K, used 4059K [0x0000000087e00000, 0x0000000100000000)
+  region size 1024K, 2 young (2048K), 2 survivors (2048K)
+ Metaspace       used 3939K, committed 4096K, reserved 1114112K
+  class space    used 515K, committed 576K, reserved 1048576K
+}
+Event: 2,213 GC heap before
+{Heap before GC invocations=1 (full 0):
+ garbage-first heap   total 126976K, used 21467K [0x0000000087e00000, 0x0000000100000000)
+  region size 1024K, 19 young (19456K), 2 survivors (2048K)
+ Metaspace       used 8092K, committed 8384K, reserved 1114112K
+  class space    used 1145K, committed 1280K, reserved 1048576K
+}
+Event: 2,222 GC heap after
+{Heap after GC invocations=2 (full 0):
+ garbage-first heap   total 126976K, used 5706K [0x0000000087e00000, 0x0000000100000000)
+  region size 1024K, 2 young (2048K), 2 survivors (2048K)
+ Metaspace       used 8092K, committed 8384K, reserved 1114112K
+  class space    used 1145K, committed 1280K, reserved 1048576K
+}
+Event: 4,503 GC heap before
+{Heap before GC invocations=2 (full 0):
+ garbage-first heap   total 126976K, used 74314K [0x0000000087e00000, 0x0000000100000000)
+  region size 1024K, 71 young (72704K), 2 survivors (2048K)
+ Metaspace       used 21093K, committed 21504K, reserved 1114112K
+  class space    used 2932K, committed 3136K, reserved 1048576K
+}
+Event: 4,521 GC heap after
+{Heap after GC invocations=3 (full 0):
+ garbage-first heap   total 126976K, used 11625K [0x0000000087e00000, 0x0000000100000000)
+  region size 1024K, 8 young (8192K), 8 survivors (8192K)
+ Metaspace       used 21093K, committed 21504K, reserved 1114112K
+  class space    used 2932K, committed 3136K, reserved 1048576K
+}
+Event: 5,466 GC heap before
+{Heap before GC invocations=4 (full 0):
+ garbage-first heap   total 48128K, used 45417K [0x0000000087e00000, 0x0000000100000000)
+  region size 1024K, 41 young (41984K), 8 survivors (8192K)
+ Metaspace       used 26664K, committed 27200K, reserved 1114112K
+  class space    used 3691K, committed 3968K, reserved 1048576K
+}
+Event: 5,504 GC heap after
+{Heap after GC invocations=5 (full 0):
+ garbage-first heap   total 59392K, used 14773K [0x0000000087e00000, 0x0000000100000000)
+  region size 1024K, 4 young (4096K), 4 survivors (4096K)
+ Metaspace       used 26664K, committed 27200K, reserved 1114112K
+  class space    used 3691K, committed 3968K, reserved 1048576K
+}
+
+Dll operation events (9 events):
+Event: 0,008 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+Event: 0,084 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+Event: 0,090 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+Event: 0,205 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+Event: 0,250 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+Event: 1,349 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+Event: 1,353 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+Event: 4,980 Loaded shared library /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/lib/librender_bridge.so
+Event: 5,429 Loaded shared library /usr/lib/jvm/java-21-openjdk/lib/libextnet.so
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (20 events):
+Event: 175,146 Loading class java/time/format/DateTimeFormatterBuilder$ZoneTextPrinterParser
+Event: 175,147 Loading class java/time/format/DateTimeFormatterBuilder$ZoneTextPrinterParser done
+Event: 175,147 Loading class java/time/format/DateTimeFormatterBuilder$ReducedPrinterParser
+Event: 175,147 Loading class java/time/format/DateTimeFormatterBuilder$ReducedPrinterParser done
+Event: 175,180 Loading class java/util/OptionalInt
+Event: 175,180 Loading class java/util/OptionalInt done
+Event: 175,180 Loading class java/util/OptionalLong
+Event: 175,180 Loading class java/util/OptionalLong done
+Event: 175,180 Loading class java/util/OptionalDouble
+Event: 175,180 Loading class java/util/OptionalDouble done
+Event: 175,182 Loading class java/util/stream/LongStream
+Event: 175,182 Loading class java/util/stream/LongStream done
+Event: 175,182 Loading class java/util/stream/DoubleStream
+Event: 175,183 Loading class java/util/stream/DoubleStream done
+Event: 175,197 Loading class org/w3c/dom/Node
+Event: 175,198 Loading class org/w3c/dom/Node done
+Event: 175,198 Loading class org/w3c/dom/Document
+Event: 175,198 Loading class org/w3c/dom/Document done
+Event: 176,000 Loading class java/util/AbstractMap$SimpleEntry
+Event: 176,001 Loading class java/util/AbstractMap$SimpleEntry done
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (20 events):
+Event: 4,492 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x000000008b2d4a38}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, int)'> (0x000000008b2d4a38) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 4,495 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x000000008b2d7ee0}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, java.lang.Object, int, java.lang.Object)'> (0x000000008b2d7ee0) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 4,779 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x0000000089a8cc58}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeVirtual(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000089a8cc58) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 4,780 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x0000000089a90720}: 'int java.lang.invoke.DelegatingMethodHandle$Holder.reinvoke_L(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000089a90720) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 4,877 Thread 0x00007fdaa8002e30 Exception <a 'java/io/FileNotFoundException'{0x00000000898a8b78}> (0x00000000898a8b78) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/prims/jni.cpp, line 520]
+Event: 4,889 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x000000008975f560}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeInterface(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x000000008975f560) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 4,936 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x0000000089556340}: 'long java.lang.invoke.DirectMethodHandle$Holder.invokeVirtual(java.lang.Object, java.lang.Object)'> (0x0000000089556340) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 4,941 Thread 0x00007fdaa8002e30 Exception <a 'java/io/FileNotFoundException'{0x00000000895816f0}> (0x00000000895816f0) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/prims/jni.cpp, line 520]
+Event: 4,965 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x00000000894c93c8}: 'void java.lang.invoke.Invokers$Holder.invokeExact_MT(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000894c93c8) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 5,106 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x0000000088e99368}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000088e99368) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 5,120 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x0000000088ef7c20}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x0000000088ef7c20) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 5,231 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/IncompatibleClassChangeError'{0x00000000889cd7c0}: Found class java.lang.Object, but interface was expected> (0x00000000889cd7c0) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 840]
+Event: 5,252 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x00000000888e9fa8}: 'void java.lang.invoke.DirectMethodHandle$Holder.invokeVirtual(java.lang.Object, java.lang.Object, long)'> (0x00000000888e9fa8) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 5,329 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x00000000885c7eb8}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object)'> (0x00000000885c7eb8) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 5,463 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x00000000882f76f8}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, int, java.lang.Object, java.lang.Object)'> (0x00000000882f76f8) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 5,505 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x000000008f702900}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, int, java.lang.Object, int, java.lang.Object)'> (0x000000008f702900) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 5,508 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x000000008f709fa0}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, int, java.lang.Object, int)'> (0x000000008f709fa0) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 5,508 Thread 0x00007fdaa8002e30 Exception <a 'java/lang/NoSuchMethodError'{0x000000008f70de70}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, int, java.lang.Object, int)'> (0x000000008f70de70) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 175,063 Thread 0x00007fdaac833db0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008a9a3190}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeSpecial(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, long)'> (0x000000008a9a3190) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+Event: 175,064 Thread 0x00007fdaac833db0 Exception <a 'java/lang/NoSuchMethodError'{0x000000008a9a6970}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, java.lang.Object, java.lang.Object, long, java.lang.Object)'> (0x000000008a9a6970) 
+thrown [/usr/src/debug/java21-openjdk/jdk21u-jdk-21.0.11-10/src/hotspot/share/interpreter/linkResolver.cpp, line 772]
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (20 events):
+Event: 175,076 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 175,076 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 175,160 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 175,160 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 175,188 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 175,188 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 175,996 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize)
+Event: 175,996 Executing non-safepoint VM operation: HandshakeAllThreads (Deoptimize) done
+Event: 176,996 Executing safepoint VM operation: Cleanup
+Event: 176,996 Executing safepoint VM operation: Cleanup done
+Event: 177,996 Executing safepoint VM operation: Cleanup
+Event: 177,996 Executing safepoint VM operation: Cleanup done
+Event: 180,137 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation)
+Event: 180,137 Executing non-safepoint VM operation: HandshakeAllThreads (HandshakeForDeflation) done
+Event: 180,137 Executing non-safepoint VM operation: RendezvousGCThreads
+Event: 180,137 Executing non-safepoint VM operation: RendezvousGCThreads done
+Event: 185,138 Executing safepoint VM operation: Cleanup
+Event: 185,138 Executing safepoint VM operation: Cleanup done
+Event: 187,138 Executing safepoint VM operation: Cleanup
+Event: 187,138 Executing safepoint VM operation: Cleanup done
+
+Memory protections (20 events):
+Event: 3,368 Protecting memory [0x00007fdb30bf3000,0x00007fdb30bf7000] with protection modes 0
+Event: 4,955 Protecting memory [0x00007fdb30bf3000,0x00007fdb30bf7000] with protection modes 0
+Event: 4,956 Protecting memory [0x00007fdb30af2000,0x00007fdb30af6000] with protection modes 0
+Event: 4,962 Protecting memory [0x00007fdb309f1000,0x00007fdb309f5000] with protection modes 0
+Event: 5,415 Protecting memory [0x00007fdb306b9000,0x00007fdb306bd000] with protection modes 0
+Event: 5,437 Protecting memory [0x00007fdb305b8000,0x00007fdb305bc000] with protection modes 0
+Event: 5,437 Protecting memory [0x00007fdb304b7000,0x00007fdb304bb000] with protection modes 0
+Event: 5,519 Protecting memory [0x00007fdb305b8000,0x00007fdb305bc000] with protection modes 0
+Event: 5,519 Protecting memory [0x00007fdb303b6000,0x00007fdb303ba000] with protection modes 0
+Event: 5,520 Protecting memory [0x00007fdb302b5000,0x00007fdb302b9000] with protection modes 0
+Event: 5,520 Protecting memory [0x00007fdb301b4000,0x00007fdb301b8000] with protection modes 0
+Event: 5,520 Protecting memory [0x00007fdb300b3000,0x00007fdb300b7000] with protection modes 0
+Event: 5,521 Protecting memory [0x00007fdadef00000,0x00007fdadef04000] with protection modes 0
+Event: 5,521 Protecting memory [0x00007fdadedff000,0x00007fdadee03000] with protection modes 0
+Event: 5,522 Protecting memory [0x00007fdadecfe000,0x00007fdaded02000] with protection modes 0
+Event: 5,526 Protecting memory [0x00007fdadebfd000,0x00007fdadec01000] with protection modes 0
+Event: 5,527 Protecting memory [0x00007fdadeafc000,0x00007fdadeb00000] with protection modes 0
+Event: 5,532 Protecting memory [0x00007fdade9fb000,0x00007fdade9ff000] with protection modes 0
+Event: 5,536 Protecting memory [0x00007fdade8fa000,0x00007fdade8fe000] with protection modes 0
+Event: 5,582 Protecting memory [0x00007fdb53300000,0x00007fdb53304000] with protection modes 0
+
+Nmethod flushes (0 events):
+No events
+
+Events (20 events):
+Event: 5,437 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac82b0a0
+Event: 5,437 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac82c440
+Event: 5,438 Thread 0x00007fdaac82b0a0 Thread exited: 0x00007fdaac82b0a0
+Event: 5,519 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac833db0
+Event: 5,519 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac834950
+Event: 5,520 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac835a30
+Event: 5,520 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac836c30
+Event: 5,520 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac838230
+Event: 5,520 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac839f80
+Event: 5,521 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac83b560
+Event: 5,522 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac83cb70
+Event: 5,525 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac83e0c0
+Event: 5,527 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac83f610
+Event: 5,532 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac842400
+Event: 5,535 Thread 0x00007fdaa8002e30 Thread added: 0x00007fdaac848aa0
+Event: 5,570 Thread 0x00007fdaa8002e30 Thread exited: 0x00007fdaa8002e30
+Event: 5,581 Thread 0x00007fdb4c47fc90 Thread exited: 0x00007fdb4c47fc90
+Event: 5,581 Thread 0x00007fdb4c01a010 Thread exited: 0x00007fdb4c01a010
+Event: 5,582 Thread 0x00007fdb4c01a010 Thread added: 0x00007fdb4c01a010
+Event: 8,018 Thread 0x00007fdac4033ae0 Thread exited: 0x00007fdac4033ae0
+
+
+Dynamic libraries:
+87e00000-8a600000 rw-p 00000000 00:00 0 
+8a600000-8a900000 ---p 00000000 00:00 0 
+8a900000-8b100000 rw-p 00000000 00:00 0 
+8b100000-8f700000 ---p 00000000 00:00 0 
+8f700000-8f800000 rw-p 00000000 00:00 0 
+8f800000-ff700000 ---p 00000000 00:00 0 
+ff700000-ffe00000 rw-p 00000000 00:00 0 
+ffe00000-fff0d000 rw-p 00cda000 00:21 1128326                            /usr/lib/jvm/java-21-openjdk/lib/server/classes.jsa
+fff0d000-100000000 rw-p 00000000 00:00 0 
+562b7744d000-562b7744e000 r--p 00000000 00:21 1128088                    /usr/lib/jvm/java-21-openjdk/bin/java
+562b7744e000-562b7744f000 r-xp 00001000 00:21 1128088                    /usr/lib/jvm/java-21-openjdk/bin/java
+562b7744f000-562b77450000 r--p 00002000 00:21 1128088                    /usr/lib/jvm/java-21-openjdk/bin/java
+562b77450000-562b77451000 r--p 00002000 00:21 1128088                    /usr/lib/jvm/java-21-openjdk/bin/java
+562b77451000-562b77452000 rw-p 00003000 00:21 1128088                    /usr/lib/jvm/java-21-openjdk/bin/java
+562ba1c4a000-562ba1c92000 rw-p 00000000 00:00 0                          [heap]
+7fda659dd000-7fda671e0000 rw-p 00000000 00:00 0 
+7fda6720d000-7fda6740d000 rw-s 109b4d000 00:10 1083                      anon_inode:i915.gem
+7fda6740d000-7fda6840f000 rw-p 00000000 00:00 0 
+7fda6840f000-7fda68c0f000 rw-s 10df4d000 00:10 1083                      anon_inode:i915.gem
+7fda68e00000-7fda69001000 rw-s 00000000 00:21 120515                     /home/juandev/.cache/mesa_shader_cache/index
+7fda691fe000-7fda6a200000 rw-p 00000000 00:00 0 
+7fda6a200000-7fda6a5d8000 r--s 00000000 00:21 6693                       /var/cache/fontconfig/923e285e415b1073c8df160bee08820f-le64.cache-9
+7fda6a5fd000-7fda6be00000 rw-p 00000000 00:00 0 
+7fda6be00000-7fda6dd94000 r--p 00000000 00:21 786950                     /usr/lib/libicudata.so.78.3
+7fda6dd94000-7fda6dd95000 r--p 01f93000 00:21 786950                     /usr/lib/libicudata.so.78.3
+7fda6de00000-7fda6e363000 r--p 00000000 00:21 958727                     /usr/lib/libLLVM.so.22.1
+7fda6e363000-7fda73d68000 r-xp 00563000 00:21 958727                     /usr/lib/libLLVM.so.22.1
+7fda73d68000-7fda77bc0000 r--p 05f68000 00:21 958727                     /usr/lib/libLLVM.so.22.1
+7fda77bc0000-7fda77ddc000 r--p 09dbf000 00:21 958727                     /usr/lib/libLLVM.so.22.1
+7fda77ddc000-7fda77de6000 rw-p 09fdb000 00:21 958727                     /usr/lib/libLLVM.so.22.1
+7fda77de6000-7fda77eb6000 rw-p 00000000 00:00 0 
+7fda78000000-7fda79614000 rw-p 00000000 00:00 0 
+7fda79614000-7fda7c000000 ---p 00000000 00:00 0 
+7fda7c1ff000-7fda7c3ff000 rw-s 103add000 00:10 1083                      anon_inode:i915.gem
+7fda7c3ff000-7fda7cc00000 rw-p 00000000 00:00 0 
+7fda7cc00000-7fda7cc1a000 r--p 00000000 00:21 972934                     /usr/lib/libgallium-26.0.5-arch1.1.so
+7fda7cc1a000-7fda7eaa3000 r-xp 0001a000 00:21 972934                     /usr/lib/libgallium-26.0.5-arch1.1.so
+7fda7eaa3000-7fda7fbfa000 r--p 01ea3000 00:21 972934                     /usr/lib/libgallium-26.0.5-arch1.1.so
+7fda7fbfa000-7fda7fd58000 r--p 02ffa000 00:21 972934                     /usr/lib/libgallium-26.0.5-arch1.1.so
+7fda7fd58000-7fda7fd8c000 rw-p 03158000 00:21 972934                     /usr/lib/libgallium-26.0.5-arch1.1.so
+7fda7fd8c000-7fda7ff59000 rw-p 00000000 00:00 0 
+7fda80000000-7fda80021000 rw-p 00000000 00:00 0 
+7fda80021000-7fda84000000 ---p 00000000 00:00 0 
+7fda84000000-7fda8478d000 rw-p 00000000 00:00 0 
+7fda8478d000-7fda88000000 ---p 00000000 00:00 0 
+7fda88000000-7fda886d9000 rw-p 00000000 00:00 0 
+7fda886d9000-7fda8c000000 ---p 00000000 00:00 0 
+7fda8c000000-7fda8c021000 rw-p 00000000 00:00 0 
+7fda8c021000-7fda90000000 ---p 00000000 00:00 0 
+7fda90000000-7fda90021000 rw-p 00000000 00:00 0 
+7fda90021000-7fda94000000 ---p 00000000 00:00 0 
+7fda94000000-7fda94021000 rw-p 00000000 00:00 0 
+7fda94021000-7fda98000000 ---p 00000000 00:00 0 
+7fda98000000-7fda982eb000 rw-p 00000000 00:00 0 
+7fda982eb000-7fda9c000000 ---p 00000000 00:00 0 
+7fda9c000000-7fda9c021000 rw-p 00000000 00:00 0 
+7fda9c021000-7fdaa0000000 ---p 00000000 00:00 0 
+7fdaa0000000-7fdaa0021000 rw-p 00000000 00:00 0 
+7fdaa0021000-7fdaa4000000 ---p 00000000 00:00 0 
+7fdaa4000000-7fdaa4021000 rw-p 00000000 00:00 0 
+7fdaa4021000-7fdaa8000000 ---p 00000000 00:00 0 
+7fdaa8000000-7fdaa8021000 rw-p 00000000 00:00 0 
+7fdaa8021000-7fdaac000000 ---p 00000000 00:00 0 
+7fdaac000000-7fdaac851000 rw-p 00000000 00:00 0 
+7fdaac851000-7fdab0000000 ---p 00000000 00:00 0 
+7fdab0000000-7fdab02d7000 rw-p 00000000 00:00 0 
+7fdab02d7000-7fdab4000000 ---p 00000000 00:00 0 
+7fdab4000000-7fdab4021000 rw-p 00000000 00:00 0 
+7fdab4021000-7fdab8000000 ---p 00000000 00:00 0 
+7fdab8000000-7fdab8021000 rw-p 00000000 00:00 0 
+7fdab8021000-7fdabc000000 ---p 00000000 00:00 0 
+7fdabc000000-7fdabc021000 rw-p 00000000 00:00 0 
+7fdabc021000-7fdac0000000 ---p 00000000 00:00 0 
+7fdac0000000-7fdac0021000 rw-p 00000000 00:00 0 
+7fdac0021000-7fdac4000000 ---p 00000000 00:00 0 
+7fdac4000000-7fdac41bd000 rw-p 00000000 00:00 0 
+7fdac41bd000-7fdac8000000 ---p 00000000 00:00 0 
+7fdac8000000-7fdac8021000 rw-p 00000000 00:00 0 
+7fdac8021000-7fdacc000000 ---p 00000000 00:00 0 
+7fdacc000000-7fdacc021000 rw-p 00000000 00:00 0 
+7fdacc021000-7fdad0000000 ---p 00000000 00:00 0 
+7fdad0000000-7fdad0021000 rw-p 00000000 00:00 0 
+7fdad0021000-7fdad4000000 ---p 00000000 00:00 0 
+7fdad4000000-7fdad4021000 rw-p 00000000 00:00 0 
+7fdad4021000-7fdad8000000 ---p 00000000 00:00 0 
+7fdad8000000-7fdad8021000 rw-p 00000000 00:00 0 
+7fdad8021000-7fdadc000000 ---p 00000000 00:00 0 
+7fdadc137000-7fdadc1d2000 r--p 00000000 00:21 971565                     /usr/share/fonts/noto/NotoSans-Bold.ttf
+7fdadc258000-7fdadc268000 rw-s 105810000 00:10 1083                      anon_inode:i915.gem
+7fdadc268000-7fdadc288000 rw-s 1088ad000 00:10 1083                      anon_inode:i915.gem
+7fdadc288000-7fdadc298000 rw-s 105800000 00:10 1083                      anon_inode:i915.gem
+7fdadc298000-7fdadc3df000 rw-p 00000000 00:00 0 
+7fdadc3ff000-7fdadc5ff000 rw-s 102edd000 00:10 1083                      anon_inode:i915.gem
+7fdadc5ff000-7fdadce00000 rw-p 00000000 00:00 0 
+7fdadce00000-7fdadd001000 rw-s 00000000 00:21 120515                     /home/juandev/.cache/mesa_shader_cache/index
+7fdadd009000-7fdadd019000 rw-s 10179b000 00:10 1083                      anon_inode:i915.gem
+7fdadd019000-7fdadd029000 rw-s 100a0c000 00:10 1083                      anon_inode:i915.gem
+7fdadd029000-7fdadd06a000 rw-p 00000000 00:00 0 
+7fdadd06a000-7fdadd105000 r--p 00000000 00:21 971565                     /usr/share/fonts/noto/NotoSans-Bold.ttf
+7fdadd105000-7fdadd12d000 r--s 00000000 00:21 1211                       /var/cache/fontconfig/f2e43df3287529323e79e7929dc44cc9-le64.cache-9
+7fdadd12d000-7fdadd13c000 r--s 00000000 00:21 1685                       /var/cache/fontconfig/1dce2cb908b447e938fc03acd9b47fcf-le64.cache-9
+7fdadd13c000-7fdadd14a000 r--s 00000000 00:21 1665                       /var/cache/fontconfig/210c0516121708a580e22e6b1f9a103a-le64.cache-9
+7fdadd14a000-7fdadd1b2000 r--s 00000000 00:21 6689                       /var/cache/fontconfig/f6b893a7224233d96cb72fd88691c0b4-le64.cache-9
+7fdadd1b2000-7fdadd1bd000 r--s 00000000 00:21 4461                       /var/cache/fontconfig/4b31aef11cb0687b6d280d34cbe23592-le64.cache-9
+7fdadd1c0000-7fdadd1d0000 rw-s 10404d000 00:10 1083                      anon_inode:i915.gem
+7fdadd200000-7fdadd248000 r--p 00000000 00:21 786965                     /usr/lib/libicuuc.so.78.3
+7fdadd248000-7fdadd365000 r-xp 00048000 00:21 786965                     /usr/lib/libicuuc.so.78.3
+7fdadd365000-7fdadd3f8000 r--p 00165000 00:21 786965                     /usr/lib/libicuuc.so.78.3
+7fdadd3f8000-7fdadd40b000 r--p 001f8000 00:21 786965                     /usr/lib/libicuuc.so.78.3
+7fdadd40b000-7fdadd40c000 rw-p 0020b000 00:21 786965                     /usr/lib/libicuuc.so.78.3
+7fdadd40c000-7fdadd40e000 rw-p 00000000 00:00 0 
+7fdadd40f000-7fdadd415000 r--s 00000000 00:21 1207                       /var/cache/fontconfig/b67b32625a2bb51b023d3814a918f351-le64.cache-9
+7fdadd56c000-7fdadd58c000 rw-s 1043cd000 00:10 1083                      anon_inode:i915.gem
+7fdadd5ac000-7fdadd5ec000 rw-s 1087ed000 00:10 1083                      anon_inode:i915.gem
+7fdadd5ec000-7fdadd5f9000 r--p 00000000 00:21 778336                     /usr/lib/libncursesw.so.6.6
+7fdadd5f9000-7fdadd641000 r-xp 0000d000 00:21 778336                     /usr/lib/libncursesw.so.6.6
+7fdadd641000-7fdadd657000 r--p 00055000 00:21 778336                     /usr/lib/libncursesw.so.6.6
+7fdadd657000-7fdadd65c000 r--p 0006a000 00:21 778336                     /usr/lib/libncursesw.so.6.6
+7fdadd65c000-7fdadd65d000 rw-p 0006f000 00:21 778336                     /usr/lib/libncursesw.so.6.6
+7fdadd65d000-7fdadd65f000 r--p 00000000 00:21 787012                     /usr/lib/libpciaccess.so.0.11.1
+7fdadd65f000-7fdadd664000 r-xp 00002000 00:21 787012                     /usr/lib/libpciaccess.so.0.11.1
+7fdadd664000-7fdadd666000 r--p 00007000 00:21 787012                     /usr/lib/libpciaccess.so.0.11.1
+7fdadd666000-7fdadd667000 r--p 00008000 00:21 787012                     /usr/lib/libpciaccess.so.0.11.1
+7fdadd667000-7fdadd668000 rw-p 00009000 00:21 787012                     /usr/lib/libpciaccess.so.0.11.1
+7fdadd668000-7fdadd682000 r--p 00000000 00:21 955211                     /usr/lib/libxml2.so.16.1.3
+7fdadd682000-7fdadd756000 r-xp 0001a000 00:21 955211                     /usr/lib/libxml2.so.16.1.3
+7fdadd756000-7fdadd793000 r--p 000ee000 00:21 955211                     /usr/lib/libxml2.so.16.1.3
+7fdadd793000-7fdadd79c000 r--p 0012b000 00:21 955211                     /usr/lib/libxml2.so.16.1.3
+7fdadd79c000-7fdadd79d000 rw-p 00134000 00:21 955211                     /usr/lib/libxml2.so.16.1.3
+7fdadd79d000-7fdadd79e000 rw-p 00000000 00:00 0 
+7fdadd79e000-7fdadd7a4000 r--p 00000000 00:21 650221                     /usr/lib/libedit.so.0.0.76
+7fdadd7a4000-7fdadd7c4000 r-xp 00006000 00:21 650221                     /usr/lib/libedit.so.0.0.76
+7fdadd7c4000-7fdadd7d1000 r--p 00026000 00:21 650221                     /usr/lib/libedit.so.0.0.76
+7fdadd7d1000-7fdadd7d3000 r--p 00033000 00:21 650221                     /usr/lib/libedit.so.0.0.76
+7fdadd7d3000-7fdadd7d4000 rw-p 00035000 00:21 650221                     /usr/lib/libedit.so.0.0.76
+7fdadd7d4000-7fdadd7d7000 rw-p 00000000 00:00 0 
+7fdadd7d7000-7fdadd7da000 r--p 00000000 00:21 90555                      /usr/lib/libdrm_intel.so.1.131.0
+7fdadd7da000-7fdadd7f1000 r-xp 00003000 00:21 90555                      /usr/lib/libdrm_intel.so.1.131.0
+7fdadd7f1000-7fdadd7fa000 r--p 0001a000 00:21 90555                      /usr/lib/libdrm_intel.so.1.131.0
+7fdadd7fa000-7fdadd7fb000 r--p 00023000 00:21 90555                      /usr/lib/libdrm_intel.so.1.131.0
+7fdadd7fb000-7fdadd7fc000 rw-p 00024000 00:21 90555                      /usr/lib/libdrm_intel.so.1.131.0
+7fdadd7fc000-7fdadd7ff000 r--p 00000000 00:21 90552                      /usr/lib/libdrm_amdgpu.so.1.131.0
+7fdadd7ff000-7fdadd805000 r-xp 00003000 00:21 90552                      /usr/lib/libdrm_amdgpu.so.1.131.0
+7fdadd805000-7fdadd807000 r--p 00009000 00:21 90552                      /usr/lib/libdrm_amdgpu.so.1.131.0
+7fdadd807000-7fdadd808000 r--p 0000a000 00:21 90552                      /usr/lib/libdrm_amdgpu.so.1.131.0
+7fdadd808000-7fdadd809000 rw-p 0000b000 00:21 90552                      /usr/lib/libdrm_amdgpu.so.1.131.0
+7fdadd809000-7fdadd80c000 r--p 00000000 00:21 647748                     /usr/lib/libelf-0.194.so
+7fdadd80c000-7fdadd81f000 r-xp 00003000 00:21 647748                     /usr/lib/libelf-0.194.so
+7fdadd81f000-7fdadd823000 r--p 00016000 00:21 647748                     /usr/lib/libelf-0.194.so
+7fdadd823000-7fdadd824000 r--p 0001a000 00:21 647748                     /usr/lib/libelf-0.194.so
+7fdadd824000-7fdadd825000 rw-p 0001b000 00:21 647748                     /usr/lib/libelf-0.194.so
+7fdadd825000-7fdadd826000 r--p 00000000 00:21 90639                      /usr/lib/libxshmfence.so.1.0.0
+7fdadd826000-7fdadd827000 r-xp 00001000 00:21 90639                      /usr/lib/libxshmfence.so.1.0.0
+7fdadd827000-7fdadd828000 r--p 00002000 00:21 90639                      /usr/lib/libxshmfence.so.1.0.0
+7fdadd828000-7fdadd829000 r--p 00002000 00:21 90639                      /usr/lib/libxshmfence.so.1.0.0
+7fdadd829000-7fdadd82a000 rw-p 00003000 00:21 90639                      /usr/lib/libxshmfence.so.1.0.0
+7fdadd82a000-7fdadd82d000 r--p 00000000 00:21 84784                      /usr/lib/libxcb-sync.so.1.0.0
+7fdadd82d000-7fdadd830000 r-xp 00003000 00:21 84784                      /usr/lib/libxcb-sync.so.1.0.0
+7fdadd830000-7fdadd831000 r--p 00006000 00:21 84784                      /usr/lib/libxcb-sync.so.1.0.0
+7fdadd831000-7fdadd832000 r--p 00007000 00:21 84784                      /usr/lib/libxcb-sync.so.1.0.0
+7fdadd832000-7fdadd833000 rw-p 00008000 00:21 84784                      /usr/lib/libxcb-sync.so.1.0.0
+7fdadd833000-7fdadd835000 r--p 00000000 00:21 90715                      /usr/lib/libsensors.so.5.0.0
+7fdadd835000-7fdadd83d000 r-xp 00002000 00:21 90715                      /usr/lib/libsensors.so.5.0.0
+7fdadd83d000-7fdadd841000 r--p 0000a000 00:21 90715                      /usr/lib/libsensors.so.5.0.0
+7fdadd841000-7fdadd842000 r--p 0000e000 00:21 90715                      /usr/lib/libsensors.so.5.0.0
+7fdadd842000-7fdadd843000 rw-p 0000f000 00:21 90715                      /usr/lib/libsensors.so.5.0.0
+7fdadd843000-7fdadd858000 r--p 00000000 00:21 483913                     /usr/lib/libSPIRV-Tools.so
+7fdadd858000-7fdadd977000 r-xp 00015000 00:21 483913                     /usr/lib/libSPIRV-Tools.so
+7fdadd977000-7fdadd9f2000 r--p 00134000 00:21 483913                     /usr/lib/libSPIRV-Tools.so
+7fdadd9f2000-7fdadd9f5000 r--p 001ae000 00:21 483913                     /usr/lib/libSPIRV-Tools.so
+7fdadd9f5000-7fdadd9f6000 rw-p 001b1000 00:21 483913                     /usr/lib/libSPIRV-Tools.so
+7fdadd9f6000-7fdadda02000 r--p 00000000 00:21 462243                     /usr/lib/libzstd.so.1.5.7
+7fdadda02000-7fdaddac9000 r-xp 0000c000 00:21 462243                     /usr/lib/libzstd.so.1.5.7
+7fdaddac9000-7fdaddada000 r--p 000d3000 00:21 462243                     /usr/lib/libzstd.so.1.5.7
+7fdaddada000-7fdaddadb000 r--p 000e4000 00:21 462243                     /usr/lib/libzstd.so.1.5.7
+7fdaddadb000-7fdaddadc000 rw-p 000e5000 00:21 462243                     /usr/lib/libzstd.so.1.5.7
+7fdaddadc000-7fdaddadd000 r--p 00000000 00:21 84760                      /usr/lib/libxcb-present.so.0.0.0
+7fdaddadd000-7fdaddade000 r-xp 00001000 00:21 84760                      /usr/lib/libxcb-present.so.0.0.0
+7fdaddade000-7fdaddadf000 r--p 00002000 00:21 84760                      /usr/lib/libxcb-present.so.0.0.0
+7fdaddadf000-7fdaddae0000 r--p 00002000 00:21 84760                      /usr/lib/libxcb-present.so.0.0.0
+7fdaddae0000-7fdaddae1000 rw-p 00003000 00:21 84760                      /usr/lib/libxcb-present.so.0.0.0
+7fdaddae1000-7fdaddae3000 r--p 00000000 00:21 84754                      /usr/lib/libxcb-dri3.so.0.1.0
+7fdaddae3000-7fdaddae5000 r-xp 00002000 00:21 84754                      /usr/lib/libxcb-dri3.so.0.1.0
+7fdaddae5000-7fdaddae6000 r--p 00004000 00:21 84754                      /usr/lib/libxcb-dri3.so.0.1.0
+7fdaddae6000-7fdaddae7000 r--p 00004000 00:21 84754                      /usr/lib/libxcb-dri3.so.0.1.0
+7fdaddae7000-7fdaddae8000 rw-p 00005000 00:21 84754                      /usr/lib/libxcb-dri3.so.0.1.0
+7fdaddae8000-7fdaddaed000 r--p 00000000 00:21 90549                      /usr/lib/libdrm.so.2.131.0
+7fdaddaed000-7fdaddaf9000 r-xp 00005000 00:21 90549                      /usr/lib/libdrm.so.2.131.0
+7fdaddaf9000-7fdaddafd000 r--p 00011000 00:21 90549                      /usr/lib/libdrm.so.2.131.0
+7fdaddafd000-7fdaddafe000 r--p 00015000 00:21 90549                      /usr/lib/libdrm.so.2.131.0
+7fdaddafe000-7fdaddaff000 rw-p 00016000 00:21 90549                      /usr/lib/libdrm.so.2.131.0
+7fdaddaff000-7fdaddb02000 r--p 00000000 00:21 84790                      /usr/lib/libxcb-xfixes.so.0.0.0
+7fdaddb02000-7fdaddb05000 r-xp 00003000 00:21 84790                      /usr/lib/libxcb-xfixes.so.0.0.0
+7fdaddb05000-7fdaddb06000 r--p 00006000 00:21 84790                      /usr/lib/libxcb-xfixes.so.0.0.0
+7fdaddb06000-7fdaddb07000 r--p 00007000 00:21 84790                      /usr/lib/libxcb-xfixes.so.0.0.0
+7fdaddb07000-7fdaddb08000 rw-p 00008000 00:21 84790                      /usr/lib/libxcb-xfixes.so.0.0.0
+7fdaddb08000-7fdaddb0f000 r--p 00000000 00:21 84763                      /usr/lib/libxcb-randr.so.0.1.0
+7fdaddb0f000-7fdaddb15000 r-xp 00007000 00:21 84763                      /usr/lib/libxcb-randr.so.0.1.0
+7fdaddb15000-7fdaddb18000 r--p 0000d000 00:21 84763                      /usr/lib/libxcb-randr.so.0.1.0
+7fdaddb18000-7fdaddb19000 r--p 00010000 00:21 84763                      /usr/lib/libxcb-randr.so.0.1.0
+7fdaddb19000-7fdaddb1a000 rw-p 00011000 00:21 84763                      /usr/lib/libxcb-randr.so.0.1.0
+7fdaddc5e000-7fdaddcf9000 r--p 00000000 00:21 971565                     /usr/share/fonts/noto/NotoSans-Bold.ttf
+7fdaddcf9000-7fdaddd00000 r--p 00000000 00:21 972929                     /usr/lib/libEGL_mesa.so.0.0.0
+7fdaddd00000-7fdaddd3e000 r-xp 00007000 00:21 972929                     /usr/lib/libEGL_mesa.so.0.0.0
+7fdaddd3e000-7fdaddd52000 r--p 00045000 00:21 972929                     /usr/lib/libEGL_mesa.so.0.0.0
+7fdaddd52000-7fdaddd5f000 r--p 00058000 00:21 972929                     /usr/lib/libEGL_mesa.so.0.0.0
+7fdaddd5f000-7fdaddd60000 rw-p 00065000 00:21 972929                     /usr/lib/libEGL_mesa.so.0.0.0
+7fdaddd60000-7fdaddd61000 rw-p 00000000 00:00 0 
+7fdaddd73000-7fdaddd74000 r--p 00000000 00:21 331304                     /usr/lib/libbrotlicommon.so.1.2.0
+7fdaddd74000-7fdaddd75000 r-xp 00001000 00:21 331304                     /usr/lib/libbrotlicommon.so.1.2.0
+7fdaddd75000-7fdaddd94000 r--p 00002000 00:21 331304                     /usr/lib/libbrotlicommon.so.1.2.0
+7fdaddd94000-7fdaddd95000 r--p 00021000 00:21 331304                     /usr/lib/libbrotlicommon.so.1.2.0
+7fdaddd95000-7fdaddd96000 rw-p 00022000 00:21 331304                     /usr/lib/libbrotlicommon.so.1.2.0
+7fdaddd96000-7fdaddd9b000 r--p 00000000 00:21 781171                     /usr/lib/libblkid.so.1.1.0
+7fdaddd9b000-7fdadddc2000 r-xp 00005000 00:21 781171                     /usr/lib/libblkid.so.1.1.0
+7fdadddc2000-7fdadddcb000 r--p 0002c000 00:21 781171                     /usr/lib/libblkid.so.1.1.0
+7fdadddcb000-7fdadddd1000 r--p 00035000 00:21 781171                     /usr/lib/libblkid.so.1.1.0
+7fdadddd1000-7fdadddd2000 rw-p 0003b000 00:21 781171                     /usr/lib/libblkid.so.1.1.0
+7fdadddd2000-7fdadddd3000 r--p 00000000 00:21 331307                     /usr/lib/libbrotlidec.so.1.2.0
+7fdadddd3000-7fdaddddc000 r-xp 00001000 00:21 331307                     /usr/lib/libbrotlidec.so.1.2.0
+7fdaddddc000-7fdaddddf000 r--p 0000a000 00:21 331307                     /usr/lib/libbrotlidec.so.1.2.0
+7fdaddddf000-7fdaddde0000 r--p 0000c000 00:21 331307                     /usr/lib/libbrotlidec.so.1.2.0
+7fdaddde0000-7fdaddde1000 rw-p 0000d000 00:21 331307                     /usr/lib/libbrotlidec.so.1.2.0
+7fdaddde1000-7fdaddde3000 r--p 00000000 00:21 18318                      /usr/lib/libbz2.so.1.0.8
+7fdaddde3000-7fdadddf0000 r-xp 00002000 00:21 18318                      /usr/lib/libbz2.so.1.0.8
+7fdadddf0000-7fdadddf2000 r--p 0000f000 00:21 18318                      /usr/lib/libbz2.so.1.0.8
+7fdadddf2000-7fdadddf3000 r--p 00010000 00:21 18318                      /usr/lib/libbz2.so.1.0.8
+7fdadddf3000-7fdadddf4000 rw-p 00011000 00:21 18318                      /usr/lib/libbz2.so.1.0.8
+7fdadddf4000-7fdadddfe000 r--p 00000000 00:21 781180                     /usr/lib/libmount.so.1.1.0
+7fdadddfe000-7fdadde3a000 r-xp 0000a000 00:21 781180                     /usr/lib/libmount.so.1.1.0
+7fdadde3a000-7fdadde49000 r--p 00046000 00:21 781180                     /usr/lib/libmount.so.1.1.0
+7fdadde49000-7fdadde4b000 r--p 00055000 00:21 781180                     /usr/lib/libmount.so.1.1.0
+7fdadde4b000-7fdadde4c000 rw-p 00057000 00:21 781180                     /usr/lib/libmount.so.1.1.0
+7fdadde4c000-7fdadde4e000 r--p 00000000 00:21 784536                     /usr/lib/libexpat.so.1.11.3
+7fdadde4e000-7fdadde6c000 r-xp 00002000 00:21 784536                     /usr/lib/libexpat.so.1.11.3
+7fdadde6c000-7fdadde74000 r--p 00020000 00:21 784536                     /usr/lib/libexpat.so.1.11.3
+7fdadde74000-7fdadde76000 r--p 00028000 00:21 784536                     /usr/lib/libexpat.so.1.11.3
+7fdadde76000-7fdadde77000 rw-p 0002a000 00:21 784536                     /usr/lib/libexpat.so.1.11.3
+7fdadde77000-7fdadde79000 r--p 00000000 00:21 476120                     /usr/lib/libgraphite2.so.3.2.1
+7fdadde79000-7fdadde92000 r-xp 00002000 00:21 476120                     /usr/lib/libgraphite2.so.3.2.1
+7fdadde92000-7fdadde97000 r--p 0001b000 00:21 476120                     /usr/lib/libgraphite2.so.3.2.1
+7fdadde97000-7fdadde99000 r--p 0001f000 00:21 476120                     /usr/lib/libgraphite2.so.3.2.1
+7fdadde99000-7fdadde9a000 rw-p 00021000 00:21 476120                     /usr/lib/libgraphite2.so.3.2.1
+7fdadde9a000-7fdadde9d000 r--p 00000000 00:21 18594                      /usr/lib/libpcre2-8.so.0.15.0
+7fdadde9d000-7fdaddf1b000 r-xp 00003000 00:21 18594                      /usr/lib/libpcre2-8.so.0.15.0
+7fdaddf1b000-7fdaddf46000 r--p 00081000 00:21 18594                      /usr/lib/libpcre2-8.so.0.15.0
+7fdaddf46000-7fdaddf47000 r--p 000ab000 00:21 18594                      /usr/lib/libpcre2-8.so.0.15.0
+7fdaddf47000-7fdaddf48000 rw-p 000ac000 00:21 18594                      /usr/lib/libpcre2-8.so.0.15.0
+7fdaddf48000-7fdaddf5d000 r--p 00000000 00:21 782156                     /usr/lib/libsystemd.so.0.43.0
+7fdaddf5d000-7fdade023000 r-xp 00015000 00:21 782156                     /usr/lib/libsystemd.so.0.43.0
+7fdade023000-7fdade067000 r--p 000db000 00:21 782156                     /usr/lib/libsystemd.so.0.43.0
+7fdade067000-7fdade070000 r--p 0011f000 00:21 782156                     /usr/lib/libsystemd.so.0.43.0
+7fdade070000-7fdade071000 rw-p 00128000 00:21 782156                     /usr/lib/libsystemd.so.0.43.0
+7fdade071000-7fdade072000 rw-p 00000000 00:00 0 
+7fdade072000-7fdade077000 r--p 00000000 00:21 94482                      /usr/lib/libpixman-1.so.0.46.4
+7fdade077000-7fdade108000 r-xp 00005000 00:21 94482                      /usr/lib/libpixman-1.so.0.46.4
+7fdade108000-7fdade118000 r--p 00096000 00:21 94482                      /usr/lib/libpixman-1.so.0.46.4
+7fdade118000-7fdade120000 r--p 000a6000 00:21 94482                      /usr/lib/libpixman-1.so.0.46.4
+7fdade120000-7fdade121000 rw-p 000ae000 00:21 94482                      /usr/lib/libpixman-1.so.0.46.4
+7fdade121000-7fdade127000 r--p 00000000 00:21 84769                      /usr/lib/libxcb-render.so.0.0.0
+7fdade127000-7fdade12c000 r-xp 00006000 00:21 84769                      /usr/lib/libxcb-render.so.0.0.0
+7fdade12c000-7fdade12e000 r--p 0000b000 00:21 84769                      /usr/lib/libxcb-render.so.0.0.0
+7fdade12e000-7fdade12f000 r--p 0000d000 00:21 84769                      /usr/lib/libxcb-render.so.0.0.0
+7fdade12f000-7fdade130000 rw-p 0000e000 00:21 84769                      /usr/lib/libxcb-render.so.0.0.0
+7fdade130000-7fdade132000 r--p 00000000 00:21 89083                      /usr/lib/libXrender.so.1.3.0
+7fdade132000-7fdade139000 r-xp 00002000 00:21 89083                      /usr/lib/libXrender.so.1.3.0
+7fdade139000-7fdade13a000 r--p 00009000 00:21 89083                      /usr/lib/libXrender.so.1.3.0
+7fdade13a000-7fdade13b000 r--p 00009000 00:21 89083                      /usr/lib/libXrender.so.1.3.0
+7fdade13b000-7fdade13c000 rw-p 0000a000 00:21 89083                      /usr/lib/libXrender.so.1.3.0
+7fdade13c000-7fdade140000 r--p 00000000 00:21 477377                     /usr/lib/libXext.so.6.4.0
+7fdade140000-7fdade14b000 r-xp 00004000 00:21 477377                     /usr/lib/libXext.so.6.4.0
+7fdade14b000-7fdade14e000 r--p 0000f000 00:21 477377                     /usr/lib/libXext.so.6.4.0
+7fdade14e000-7fdade14f000 r--p 00011000 00:21 477377                     /usr/lib/libXext.so.6.4.0
+7fdade14f000-7fdade150000 rw-p 00012000 00:21 477377                     /usr/lib/libXext.so.6.4.0
+7fdade150000-7fdade156000 r--p 00000000 00:21 787976                     /usr/lib/libfreetype.so.6.20.6
+7fdade156000-7fdade1ee000 r-xp 00006000 00:21 787976                     /usr/lib/libfreetype.so.6.20.6
+7fdade1ee000-7fdade217000 r--p 0009e000 00:21 787976                     /usr/lib/libfreetype.so.6.20.6
+7fdade217000-7fdade21f000 r--p 000c6000 00:21 787976                     /usr/lib/libfreetype.so.6.20.6
+7fdade21f000-7fdade220000 rw-p 000ce000 00:21 787976                     /usr/lib/libfreetype.so.6.20.6
+7fdade220000-7fdade226000 r--p 00000000 00:21 971057                     /usr/lib/libpng16.so.16.58.0
+7fdade226000-7fdade250000 r-xp 00006000 00:21 971057                     /usr/lib/libpng16.so.16.58.0
+7fdade250000-7fdade259000 r--p 00030000 00:21 971057                     /usr/lib/libpng16.so.16.58.0
+7fdade259000-7fdade25a000 r--p 00039000 00:21 971057                     /usr/lib/libpng16.so.16.58.0
+7fdade25a000-7fdade25b000 rw-p 0003a000 00:21 971057                     /usr/lib/libpng16.so.16.58.0
+7fdade25b000-7fdade28d000 r--p 00000000 00:21 946694                     /usr/lib/libgio-2.0.so.0.8800.0
+7fdade28d000-7fdade3ac000 r-xp 00032000 00:21 946694                     /usr/lib/libgio-2.0.so.0.8800.0
+7fdade3ac000-7fdade422000 r--p 00151000 00:21 946694                     /usr/lib/libgio-2.0.so.0.8800.0
+7fdade422000-7fdade42b000 r--p 001c6000 00:21 946694                     /usr/lib/libgio-2.0.so.0.8800.0
+7fdade42b000-7fdade42c000 rw-p 001cf000 00:21 946694                     /usr/lib/libgio-2.0.so.0.8800.0
+7fdade42c000-7fdade42e000 rw-p 00000000 00:00 0 
+7fdade42e000-7fdade434000 r--p 00000000 00:21 84006                      /usr/lib/libfontconfig.so.1.16.0
+7fdade434000-7fdade465000 r-xp 00006000 00:21 84006                      /usr/lib/libfontconfig.so.1.16.0
+7fdade465000-7fdade47c000 r--p 00037000 00:21 84006                      /usr/lib/libfontconfig.so.1.16.0
+7fdade47c000-7fdade47e000 r--p 0004d000 00:21 84006                      /usr/lib/libfontconfig.so.1.16.0
+7fdade47e000-7fdade47f000 rw-p 0004f000 00:21 84006                      /usr/lib/libfontconfig.so.1.16.0
+7fdade47f000-7fdade48c000 r--p 00000000 00:21 971130                     /usr/lib/libharfbuzz.so.0.61420.0
+7fdade48c000-7fdade57e000 r-xp 0000d000 00:21 971130                     /usr/lib/libharfbuzz.so.0.61420.0
+7fdade57e000-7fdade5af000 r--p 000ff000 00:21 971130                     /usr/lib/libharfbuzz.so.0.61420.0
+7fdade5af000-7fdade5b1000 r--p 0012f000 00:21 971130                     /usr/lib/libharfbuzz.so.0.61420.0
+7fdade5b1000-7fdade5b2000 rw-p 00131000 00:21 971130                     /usr/lib/libharfbuzz.so.0.61420.0
+7fdade5b2000-7fdade5d0000 r--p 00000000 00:21 946702                     /usr/lib/libglib-2.0.so.0.8800.0
+7fdade5d0000-7fdade677000 r-xp 0001e000 00:21 946702                     /usr/lib/libglib-2.0.so.0.8800.0
+7fdade677000-7fdade707000 r--p 000c5000 00:21 946702                     /usr/lib/libglib-2.0.so.0.8800.0
+7fdade707000-7fdade708000 r--p 00155000 00:21 946702                     /usr/lib/libglib-2.0.so.0.8800.0
+7fdade708000-7fdade709000 rw-p 00156000 00:21 946702                     /usr/lib/libglib-2.0.so.0.8800.0
+7fdade709000-7fdade70a000 rw-p 00000000 00:00 0 
+7fdade70a000-7fdade718000 r--p 00000000 00:21 26138                      /usr/lib/libdbus-1.so.3.38.3
+7fdade718000-7fdade749000 r-xp 0000e000 00:21 26138                      /usr/lib/libdbus-1.so.3.38.3
+7fdade749000-7fdade75a000 r--p 0003f000 00:21 26138                      /usr/lib/libdbus-1.so.3.38.3
+7fdade75a000-7fdade75c000 r--p 0004f000 00:21 26138                      /usr/lib/libdbus-1.so.3.38.3
+7fdade75c000-7fdade75d000 rw-p 00051000 00:21 26138                      /usr/lib/libdbus-1.so.3.38.3
+7fdade75d000-7fdade769000 r--p 00000000 00:21 946710                     /usr/lib/libgobject-2.0.so.0.8800.0
+7fdade769000-7fdade7a0000 r-xp 0000c000 00:21 946710                     /usr/lib/libgobject-2.0.so.0.8800.0
+7fdade7a0000-7fdade7b8000 r--p 00043000 00:21 946710                     /usr/lib/libgobject-2.0.so.0.8800.0
+7fdade7b8000-7fdade7bb000 r--p 0005b000 00:21 946710                     /usr/lib/libgobject-2.0.so.0.8800.0
+7fdade7bb000-7fdade7bc000 rw-p 0005e000 00:21 946710                     /usr/lib/libgobject-2.0.so.0.8800.0
+7fdade7bc000-7fdade7ca000 r--p 00000000 00:21 94518                      /usr/lib/libcairo.so.2.11804.4
+7fdade7ca000-7fdade8bd000 r-xp 0000e000 00:21 94518                      /usr/lib/libcairo.so.2.11804.4
+7fdade8bd000-7fdade8f2000 r--p 00101000 00:21 94518                      /usr/lib/libcairo.so.2.11804.4
+7fdade8f2000-7fdade8f6000 r--p 00136000 00:21 94518                      /usr/lib/libcairo.so.2.11804.4
+7fdade8f6000-7fdade8f8000 rw-p 0013a000 00:21 94518                      /usr/lib/libcairo.so.2.11804.4
+7fdade8f8000-7fdade8f9000 rw-p 00000000 00:00 0 
+7fdade8f9000-7fdade8fa000 rw-p 00000000 00:00 0 
+7fdade8fa000-7fdade8fe000 ---p 00000000 00:00 0 
+7fdade8fe000-7fdade9fb000 rw-p 00000000 00:00 0 
+7fdade9fb000-7fdade9ff000 ---p 00000000 00:00 0 
+7fdade9ff000-7fdadeafc000 rw-p 00000000 00:00 0 
+7fdadeafc000-7fdadeb00000 ---p 00000000 00:00 0 
+7fdadeb00000-7fdadebfd000 rw-p 00000000 00:00 0 
+7fdadebfd000-7fdadec01000 ---p 00000000 00:00 0 
+7fdadec01000-7fdadecfe000 rw-p 00000000 00:00 0 
+7fdadecfe000-7fdaded02000 ---p 00000000 00:00 0 
+7fdaded02000-7fdadedff000 rw-p 00000000 00:00 0 
+7fdadedff000-7fdadee03000 ---p 00000000 00:00 0 
+7fdadee03000-7fdadef00000 rw-p 00000000 00:00 0 
+7fdadef00000-7fdadef04000 ---p 00000000 00:00 0 
+7fdadef04000-7fdadf000000 rw-p 00000000 00:00 0 
+7fdadf000000-7fdadf400000 rw-p 00000000 00:00 0 
+7fdadf400000-7fdae0300000 rw-p 00000000 00:00 0 
+7fdae0300000-7fdae03e0000 rw-p 00000000 00:00 0 
+7fdae03e0000-7fdae0400000 ---p 00000000 00:00 0 
+7fdae0400000-7fdae0970000 rw-p 00000000 00:00 0 
+7fdae0970000-7fdae3000000 ---p 00000000 00:00 0 
+7fdae3000000-7fdae3c9b000 rw-p 00001000 00:21 1128326                    /usr/lib/jvm/java-21-openjdk/lib/server/classes.jsa
+7fdae3c9b000-7fdae4000000 ---p 00000000 00:00 0 
+7fdae4000000-7fdae4040000 rw-p 00000000 00:00 0 
+7fdae4040000-7fdae4080000 rw-p 00000000 00:00 0 
+7fdae4080000-7fdae40c0000 rw-p 00000000 00:00 0 
+7fdae40c0000-7fdae4100000 rw-p 00000000 00:00 0 
+7fdae4100000-7fdae42f0000 rw-p 00000000 00:00 0 
+7fdae42f0000-7fdae4300000 ---p 00000000 00:00 0 
+7fdae4300000-7fdae4450000 rw-p 00000000 00:00 0 
+7fdae4450000-7fdb24000000 ---p 00000000 00:00 0 
+7fdb24000000-7fdb24021000 rw-p 00000000 00:00 0 
+7fdb24021000-7fdb28000000 ---p 00000000 00:00 0 
+7fdb28000000-7fdb28021000 rw-p 00000000 00:00 0 
+7fdb28021000-7fdb2c000000 ---p 00000000 00:00 0 
+7fdb2c000000-7fdb2c021000 rw-p 00000000 00:00 0 
+7fdb2c021000-7fdb30000000 ---p 00000000 00:00 0 
+7fdb30003000-7fdb30005000 r--p 00000000 00:21 972937                     /usr/lib/libgbm.so.1.0.0
+7fdb30005000-7fdb30006000 r-xp 00002000 00:21 972937                     /usr/lib/libgbm.so.1.0.0
+7fdb30006000-7fdb30007000 r--p 00003000 00:21 972937                     /usr/lib/libgbm.so.1.0.0
+7fdb30007000-7fdb30008000 r--p 00003000 00:21 972937                     /usr/lib/libgbm.so.1.0.0
+7fdb30008000-7fdb30009000 rw-p 00004000 00:21 972937                     /usr/lib/libgbm.so.1.0.0
+7fdb30009000-7fdb3000b000 r--p 00000000 00:21 95324                      /usr/lib/libfribidi.so.0.4.0
+7fdb3000b000-7fdb30010000 r-xp 00002000 00:21 95324                      /usr/lib/libfribidi.so.0.4.0
+7fdb30010000-7fdb30027000 r--p 00007000 00:21 95324                      /usr/lib/libfribidi.so.0.4.0
+7fdb30027000-7fdb30028000 r--p 0001d000 00:21 95324                      /usr/lib/libfribidi.so.0.4.0
+7fdb30028000-7fdb30029000 rw-p 0001e000 00:21 95324                      /usr/lib/libfribidi.so.0.4.0
+7fdb30029000-7fdb30031000 r--p 00000000 00:21 788114                     /usr/lib/libpangoft2-1.0.so.0.5701.0
+7fdb30031000-7fdb30040000 r-xp 00008000 00:21 788114                     /usr/lib/libpangoft2-1.0.so.0.5701.0
+7fdb30040000-7fdb30045000 r--p 00017000 00:21 788114                     /usr/lib/libpangoft2-1.0.so.0.5701.0
+7fdb30045000-7fdb30046000 r--p 0001c000 00:21 788114                     /usr/lib/libpangoft2-1.0.so.0.5701.0
+7fdb30046000-7fdb30047000 rw-p 0001d000 00:21 788114                     /usr/lib/libpangoft2-1.0.so.0.5701.0
+7fdb30047000-7fdb30055000 r--p 00000000 00:21 788108                     /usr/lib/libpango-1.0.so.0.5701.0
+7fdb30055000-7fdb30093000 r-xp 0000e000 00:21 788108                     /usr/lib/libpango-1.0.so.0.5701.0
+7fdb30093000-7fdb300ad000 r--p 0004c000 00:21 788108                     /usr/lib/libpango-1.0.so.0.5701.0
+7fdb300ad000-7fdb300b1000 r--p 00065000 00:21 788108                     /usr/lib/libpango-1.0.so.0.5701.0
+7fdb300b1000-7fdb300b2000 rw-p 00069000 00:21 788108                     /usr/lib/libpango-1.0.so.0.5701.0
+7fdb300b2000-7fdb300b3000 rw-p 00000000 00:00 0 
+7fdb300b3000-7fdb300b7000 ---p 00000000 00:00 0 
+7fdb300b7000-7fdb301b4000 rw-p 00000000 00:00 0 
+7fdb301b4000-7fdb301b8000 ---p 00000000 00:00 0 
+7fdb301b8000-7fdb302b5000 rw-p 00000000 00:00 0 
+7fdb302b5000-7fdb302b9000 ---p 00000000 00:00 0 
+7fdb302b9000-7fdb303b6000 rw-p 00000000 00:00 0 
+7fdb303b6000-7fdb303ba000 ---p 00000000 00:00 0 
+7fdb303ba000-7fdb304b7000 rw-p 00000000 00:00 0 
+7fdb304b7000-7fdb304bb000 ---p 00000000 00:00 0 
+7fdb304bb000-7fdb305b8000 rw-p 00000000 00:00 0 
+7fdb305b8000-7fdb305bc000 ---p 00000000 00:00 0 
+7fdb305bc000-7fdb306b9000 rw-p 00000000 00:00 0 
+7fdb306b9000-7fdb306bd000 ---p 00000000 00:00 0 
+7fdb306bd000-7fdb307b9000 rw-p 00000000 00:00 0 
+7fdb307b9000-7fdb307d0000 r--p 00000000 00:21 476207                     /usr/lib/libX11.so.6.4.0
+7fdb307d0000-7fdb30865000 r-xp 00017000 00:21 476207                     /usr/lib/libX11.so.6.4.0
+7fdb30865000-7fdb308f4000 r--p 000ac000 00:21 476207                     /usr/lib/libX11.so.6.4.0
+7fdb308f4000-7fdb308f7000 r--p 0013a000 00:21 476207                     /usr/lib/libX11.so.6.4.0
+7fdb308f7000-7fdb308fb000 rw-p 0013d000 00:21 476207                     /usr/lib/libX11.so.6.4.0
+7fdb308fb000-7fdb308fd000 r--p 00000000 00:21 90620                      /usr/lib/libGLdispatch.so.0.0.0
+7fdb308fd000-7fdb3093c000 r-xp 00002000 00:21 90620                      /usr/lib/libGLdispatch.so.0.0.0
+7fdb3093c000-7fdb3094f000 r--p 00041000 00:21 90620                      /usr/lib/libGLdispatch.so.0.0.0
+7fdb3094f000-7fdb3096b000 r--p 00054000 00:21 90620                      /usr/lib/libGLdispatch.so.0.0.0
+7fdb3096b000-7fdb3096c000 rw-p 00070000 00:21 90620                      /usr/lib/libGLdispatch.so.0.0.0
+7fdb3096c000-7fdb30974000 rw-p 00000000 00:00 0 
+7fdb30974000-7fdb30978000 r--p 00000000 00:21 775653                     /usr/lib/libglfw.so.3.4
+7fdb30978000-7fdb3099c000 r-xp 00004000 00:21 775653                     /usr/lib/libglfw.so.3.4
+7fdb3099c000-7fdb309c7000 r--p 00028000 00:21 775653                     /usr/lib/libglfw.so.3.4
+7fdb309c7000-7fdb309cb000 r--p 00052000 00:21 775653                     /usr/lib/libglfw.so.3.4
+7fdb309cb000-7fdb309cc000 rw-p 00056000 00:21 775653                     /usr/lib/libglfw.so.3.4
+7fdb309cc000-7fdb309f0000 rw-p 00000000 00:00 0 
+7fdb309f0000-7fdb309f1000 rw-p 00000000 00:00 0 
+7fdb309f1000-7fdb309f5000 ---p 00000000 00:00 0 
+7fdb309f5000-7fdb30af2000 rw-p 00000000 00:00 0 
+7fdb30af2000-7fdb30af6000 ---p 00000000 00:00 0 
+7fdb30af6000-7fdb30bf3000 rw-p 00000000 00:00 0 
+7fdb30bf3000-7fdb30bf7000 ---p 00000000 00:00 0 
+7fdb30bf7000-7fdb30ef5000 rw-p 00000000 00:00 0 
+7fdb30ef7000-7fdb30f17000 rw-s 10a6fd000 00:10 1083                      anon_inode:i915.gem
+7fdb30f17000-7fdb30f37000 rw-s 10a6dd000 00:10 1083                      anon_inode:i915.gem
+7fdb30f37000-7fdb31027000 rw-s 00000000 00:01 176903                     /memfd:wayland-cursor (deleted)
+7fdb31027000-7fdb310f7000 rw-s 00000000 00:01 178421                     /memfd:wayland-cursor (deleted)
+7fdb310f7000-7fdb311f8000 rw-p 00000000 00:00 0 
+7fdb311fc000-7fdb3120c000 rw-s 10a6cd000 00:10 1083                      anon_inode:i915.gem
+7fdb3120c000-7fdb3121c000 rw-s 10a6bd000 00:10 1083                      anon_inode:i915.gem
+7fdb3121c000-7fdb3123c000 rw-s 10a69d000 00:10 1083                      anon_inode:i915.gem
+7fdb3123c000-7fdb3124c000 rw-s 10a35d000 00:10 1083                      anon_inode:i915.gem
+7fdb3124c000-7fdb3125c000 rw-s 10403d000 00:10 1083                      anon_inode:i915.gem
+7fdb3125c000-7fdb3127c000 rw-s 103fed000 00:10 1083                      anon_inode:i915.gem
+7fdb3127c000-7fdb3128c000 rw-s 10a34d000 00:10 1083                      anon_inode:i915.gem
+7fdb3128c000-7fdb3129c000 rw-s 105f25000 00:10 1083                      anon_inode:i915.gem
+7fdb3129c000-7fdb312a0000 r--p 00000000 00:21 101469                     /usr/lib/libxkbcommon.so.0.13.1
+7fdb312a0000-7fdb312ce000 r-xp 00004000 00:21 101469                     /usr/lib/libxkbcommon.so.0.13.1
+7fdb312ce000-7fdb312f6000 r--p 00032000 00:21 101469                     /usr/lib/libxkbcommon.so.0.13.1
+7fdb312f6000-7fdb312f8000 r--p 0005a000 00:21 101469                     /usr/lib/libxkbcommon.so.0.13.1
+7fdb312f8000-7fdb312f9000 rw-p 0005c000 00:21 101469                     /usr/lib/libxkbcommon.so.0.13.1
+7fdb312f9000-7fdb312fa000 rw-p 00000000 00:00 0 
+7fdb312fa000-7fdb312fe000 ---p 00000000 00:00 0 
+7fdb312fe000-7fdb313fb000 rw-p 00000000 00:00 0 
+7fdb313fb000-7fdb313ff000 ---p 00000000 00:00 0 
+7fdb313ff000-7fdb314fc000 rw-p 00000000 00:00 0 
+7fdb314fc000-7fdb31500000 ---p 00000000 00:00 0 
+7fdb31500000-7fdb315fd000 rw-p 00000000 00:00 0 
+7fdb315fd000-7fdb31601000 ---p 00000000 00:00 0 
+7fdb31601000-7fdb316fe000 rw-p 00000000 00:00 0 
+7fdb316fe000-7fdb31702000 ---p 00000000 00:00 0 
+7fdb31702000-7fdb317ff000 rw-p 00000000 00:00 0 
+7fdb317ff000-7fdb31803000 ---p 00000000 00:00 0 
+7fdb31803000-7fdb31900000 rw-p 00000000 00:00 0 
+7fdb31900000-7fdb31904000 ---p 00000000 00:00 0 
+7fdb31904000-7fdb31a00000 rw-p 00000000 00:00 0 
+7fdb31a00000-7fdb31f66000 r--p 00000000 00:21 946310                     /usr/lib/locale/locale-archive
+7fdb31f68000-7fdb31f6b000 r--s 00000000 00:21 1205                       /var/cache/fontconfig/6ba42ae0000f58711b5caaf10d690066-le64.cache-9
+7fdb31f6b000-7fdb31f6e000 r--s 00000000 00:21 4463                       /var/cache/fontconfig/f349e9996a5320f6dd491cedd2b1f964-le64.cache-9
+7fdb31f6e000-7fdb31f8e000 rw-s 10888d000 00:10 1083                      anon_inode:i915.gem
+7fdb31f8e000-7fdb31fbd000 r--p 00000000 00:21 90611                      /usr/lib/libGL.so.1.7.0
+7fdb31fbd000-7fdb31fdc000 r-xp 0002f000 00:21 90611                      /usr/lib/libGL.so.1.7.0
+7fdb31fdc000-7fdb31ff0000 r--p 0004e000 00:21 90611                      /usr/lib/libGL.so.1.7.0
+7fdb31ff0000-7fdb31ffe000 r--p 00062000 00:21 90611                      /usr/lib/libGL.so.1.7.0
+7fdb31ffe000-7fdb31fff000 rw-p 00070000 00:21 90611                      /usr/lib/libGL.so.1.7.0
+7fdb31fff000-7fdb34021000 rw-p 00000000 00:00 0 
+7fdb34021000-7fdb38000000 ---p 00000000 00:00 0 
+7fdb38000000-7fdb38021000 rw-p 00000000 00:00 0 
+7fdb38021000-7fdb3c000000 ---p 00000000 00:00 0 
+7fdb3c000000-7fdb3c021000 rw-p 00000000 00:00 0 
+7fdb3c021000-7fdb40000000 ---p 00000000 00:00 0 
+7fdb40002000-7fdb40004000 r--p 00000000 00:21 95370                      /usr/lib/libdatrie.so.1.4.1
+7fdb40004000-7fdb40008000 r-xp 00002000 00:21 95370                      /usr/lib/libdatrie.so.1.4.1
+7fdb40008000-7fdb40009000 r--p 00006000 00:21 95370                      /usr/lib/libdatrie.so.1.4.1
+7fdb40009000-7fdb4000a000 r--p 00006000 00:21 95370                      /usr/lib/libdatrie.so.1.4.1
+7fdb4000a000-7fdb4000b000 rw-p 00007000 00:21 95370                      /usr/lib/libdatrie.so.1.4.1
+7fdb4000e000-7fdb4002e000 rw-s 10a56d000 00:10 1083                      anon_inode:i915.gem
+7fdb4002e000-7fdb40030000 r--p 00000000 00:21 90608                      /usr/lib/libEGL.so.1.1.0
+7fdb40030000-7fdb4003a000 r-xp 00002000 00:21 90608                      /usr/lib/libEGL.so.1.1.0
+7fdb4003a000-7fdb4003e000 r--p 0000c000 00:21 90608                      /usr/lib/libEGL.so.1.1.0
+7fdb4003e000-7fdb4003f000 r--p 0000f000 00:21 90608                      /usr/lib/libEGL.so.1.1.0
+7fdb4003f000-7fdb40040000 rw-p 00010000 00:21 90608                      /usr/lib/libEGL.so.1.1.0
+7fdb40045000-7fdb40046000 r--p 00000000 00:19 2                          /dev/shm/86f271f9-7477-4b64-b361-f5b70c1cb0f9 (deleted)
+7fdb40046000-7fdb40047000 rw-s 101841000 00:10 1083                      anon_inode:i915.gem
+7fdb40047000-7fdb40048000 rw-s 10573d000 00:10 1083                      anon_inode:i915.gem
+7fdb40048000-7fdb40058000 rw-s 10a58d000 00:10 1083                      anon_inode:i915.gem
+7fdb40058000-7fdb40068000 rw-s 1016f3000 00:10 1083                      anon_inode:i915.gem
+7fdb40068000-7fdb40069000 rw-p 00000000 00:00 0 
+7fdb40069000-7fdb4006d000 ---p 00000000 00:00 0 
+7fdb4006d000-7fdb4056d000 rw-p 00000000 00:00 0 
+7fdb4056d000-7fdb40971000 rw-p 00000000 00:00 0 
+7fdb40971000-7fdb40c74000 rw-p 00000000 00:00 0 
+7fdb40c74000-7fdb40d14000 rw-p 00000000 00:00 0 
+7fdb40d14000-7fdb40d20000 ---p 00000000 00:00 0 
+7fdb40d20000-7fdb40d40000 rw-p 00000000 00:00 0 
+7fdb40d40000-7fdb40e58000 ---p 00000000 00:00 0 
+7fdb40e58000-7fdb40e5c000 rw-p 00000000 00:00 0 
+7fdb40e5c000-7fdb42a58000 ---p 00000000 00:00 0 
+7fdb42a58000-7fdb42a90000 rw-p 00000000 00:00 0 
+7fdb42a90000-7fdb42a91000 ---p 00000000 00:00 0 
+7fdb42a91000-7fdb42a96000 rw-p 00000000 00:00 0 
+7fdb42a96000-7fdb42ab8000 ---p 00000000 00:00 0 
+7fdb42ab8000-7fdb42ab9000 rw-p 00000000 00:00 0 
+7fdb42ab9000-7fdb42e38000 ---p 00000000 00:00 0 
+7fdb42e38000-7fdb42e51000 rw-p 00000000 00:00 0 
+7fdb42e51000-7fdb42e52000 ---p 00000000 00:00 0 
+7fdb42e52000-7fdb42e57000 rw-p 00000000 00:00 0 
+7fdb42e57000-7fdb42e79000 ---p 00000000 00:00 0 
+7fdb42e79000-7fdb42e7a000 rw-p 00000000 00:00 0 
+7fdb42e7a000-7fdb431f9000 ---p 00000000 00:00 0 
+7fdb431f9000-7fdb43400000 rw-p 00000000 00:00 0 
+7fdb43400000-7fdb4becf000 r--s 00000000 00:21 1128319                    /usr/lib/jvm/java-21-openjdk/lib/modules
+7fdb4becf000-7fdb4bed0000 r--p 00000000 00:21 476204                     /usr/lib/libX11-xcb.so.1.0.0
+7fdb4bed0000-7fdb4bed1000 r-xp 00001000 00:21 476204                     /usr/lib/libX11-xcb.so.1.0.0
+7fdb4bed1000-7fdb4bed2000 r--p 00002000 00:21 476204                     /usr/lib/libX11-xcb.so.1.0.0
+7fdb4bed2000-7fdb4bed3000 r--p 00002000 00:21 476204                     /usr/lib/libX11-xcb.so.1.0.0
+7fdb4bed3000-7fdb4bed4000 rw-p 00003000 00:21 476204                     /usr/lib/libX11-xcb.so.1.0.0
+7fdb4bed4000-7fdb4bee0000 r--p 00000000 00:21 84811                      /usr/lib/libxcb.so.1.1.0
+7fdb4bee0000-7fdb4bef4000 r-xp 0000c000 00:21 84811                      /usr/lib/libxcb.so.1.1.0
+7fdb4bef4000-7fdb4befd000 r--p 00020000 00:21 84811                      /usr/lib/libxcb.so.1.1.0
+7fdb4befd000-7fdb4befe000 r--p 00028000 00:21 84811                      /usr/lib/libxcb.so.1.1.0
+7fdb4befe000-7fdb4beff000 rw-p 00029000 00:21 84811                      /usr/lib/libxcb.so.1.1.0
+7fdb4beff000-7fdb4c48e000 rw-p 00000000 00:00 0 
+7fdb4c48e000-7fdb50000000 ---p 00000000 00:00 0 
+7fdb50000000-7fdb50001000 r--p 00000000 00:19 2                          /dev/shm/86f271f9-7477-4b64-b361-f5b70c1cb0f9 (deleted)
+7fdb50001000-7fdb50002000 r--p 00000000 00:19 2                          /dev/shm/86f271f9-7477-4b64-b361-f5b70c1cb0f9 (deleted)
+7fdb50002000-7fdb50004000 r--p 00000000 00:21 946706                     /usr/lib/libgmodule-2.0.so.0.8800.0
+7fdb50004000-7fdb50006000 r-xp 00002000 00:21 946706                     /usr/lib/libgmodule-2.0.so.0.8800.0
+7fdb50006000-7fdb50007000 r--p 00004000 00:21 946706                     /usr/lib/libgmodule-2.0.so.0.8800.0
+7fdb50007000-7fdb50008000 r--p 00004000 00:21 946706                     /usr/lib/libgmodule-2.0.so.0.8800.0
+7fdb50008000-7fdb50009000 rw-p 00005000 00:21 946706                     /usr/lib/libgmodule-2.0.so.0.8800.0
+7fdb50009000-7fdb5000b000 r--p 00000000 00:21 478108                     /usr/lib/libthai.so.0.3.2
+7fdb5000b000-7fdb5000f000 r-xp 00002000 00:21 478108                     /usr/lib/libthai.so.0.3.2
+7fdb5000f000-7fdb50012000 r--p 00006000 00:21 478108                     /usr/lib/libthai.so.0.3.2
+7fdb50012000-7fdb50013000 r--p 00008000 00:21 478108                     /usr/lib/libthai.so.0.3.2
+7fdb50013000-7fdb50014000 rw-p 00009000 00:21 478108                     /usr/lib/libthai.so.0.3.2
+7fdb50014000-7fdb50017000 r--p 00000000 00:21 775846                     /usr/lib/libdecor-0.so.0.200.5
+7fdb50017000-7fdb5001a000 r-xp 00003000 00:21 775846                     /usr/lib/libdecor-0.so.0.200.5
+7fdb5001a000-7fdb5001c000 r--p 00006000 00:21 775846                     /usr/lib/libdecor-0.so.0.200.5
+7fdb5001c000-7fdb5001d000 r--p 00007000 00:21 775846                     /usr/lib/libdecor-0.so.0.200.5
+7fdb5001d000-7fdb5001e000 rw-p 00008000 00:21 775846                     /usr/lib/libdecor-0.so.0.200.5
+7fdb5001e000-7fdb5001f000 r--p 00000000 00:21 972833                     /usr/lib/libwayland-cursor.so.0.25.0
+7fdb5001f000-7fdb50021000 r-xp 00001000 00:21 972833                     /usr/lib/libwayland-cursor.so.0.25.0
+7fdb50021000-7fdb50022000 r--p 00003000 00:21 972833                     /usr/lib/libwayland-cursor.so.0.25.0
+7fdb50022000-7fdb50023000 r--p 00003000 00:21 972833                     /usr/lib/libwayland-cursor.so.0.25.0
+7fdb50023000-7fdb50027000 rw-p 00004000 00:21 972833                     /usr/lib/libwayland-cursor.so.0.25.0
+7fdb50027000-7fdb50029000 r--p 00000000 00:21 90617                      /usr/lib/libGLX.so.0.0.0
+7fdb50029000-7fdb50043000 r-xp 00002000 00:21 90617                      /usr/lib/libGLX.so.0.0.0
+7fdb50043000-7fdb50046000 r--p 0001c000 00:21 90617                      /usr/lib/libGLX.so.0.0.0
+7fdb50046000-7fdb50047000 r--p 0001f000 00:21 90617                      /usr/lib/libGLX.so.0.0.0
+7fdb50047000-7fdb50048000 rw-p 00020000 00:21 90617                      /usr/lib/libGLX.so.0.0.0
+7fdb50048000-7fdb50058000 rw-p 00000000 00:00 0 
+7fdb50058000-7fdb50059000 rw-s 101840000 00:10 1083                      anon_inode:i915.gem
+7fdb50059000-7fdb5005a000 rw-s 10183f000 00:10 1083                      anon_inode:i915.gem
+7fdb5005a000-7fdb5005b000 r--p 00000000 00:21 84781                      /usr/lib/libxcb-shm.so.0.0.0
+7fdb5005b000-7fdb5005c000 r-xp 00001000 00:21 84781                      /usr/lib/libxcb-shm.so.0.0.0
+7fdb5005c000-7fdb5005d000 r--p 00002000 00:21 84781                      /usr/lib/libxcb-shm.so.0.0.0
+7fdb5005d000-7fdb5005e000 r--p 00002000 00:21 84781                      /usr/lib/libxcb-shm.so.0.0.0
+7fdb5005e000-7fdb5005f000 rw-p 00003000 00:21 84781                      /usr/lib/libxcb-shm.so.0.0.0
+7fdb5005f000-7fdb50064000 r--p 00000000 00:21 788111                     /usr/lib/libpangocairo-1.0.so.0.5701.0
+7fdb50064000-7fdb5006c000 r-xp 00005000 00:21 788111                     /usr/lib/libpangocairo-1.0.so.0.5701.0
+7fdb5006c000-7fdb5006e000 r--p 0000d000 00:21 788111                     /usr/lib/libpangocairo-1.0.so.0.5701.0
+7fdb5006e000-7fdb5006f000 r--p 0000f000 00:21 788111                     /usr/lib/libpangocairo-1.0.so.0.5701.0
+7fdb5006f000-7fdb50070000 rw-p 00010000 00:21 788111                     /usr/lib/libpangocairo-1.0.so.0.5701.0
+7fdb50070000-7fdb50074000 r--p 00000000 00:21 775847                     /usr/lib/libdecor/plugins-1/libdecor-cairo.so
+7fdb50074000-7fdb5007a000 r-xp 00004000 00:21 775847                     /usr/lib/libdecor/plugins-1/libdecor-cairo.so
+7fdb5007a000-7fdb5007c000 r--p 0000a000 00:21 775847                     /usr/lib/libdecor/plugins-1/libdecor-cairo.so
+7fdb5007c000-7fdb5007f000 r--p 0000b000 00:21 775847                     /usr/lib/libdecor/plugins-1/libdecor-cairo.so
+7fdb5007f000-7fdb50080000 rw-p 0000e000 00:21 775847                     /usr/lib/libdecor/plugins-1/libdecor-cairo.so
+7fdb50080000-7fdb50099000 r--p 00000000 00:21 4200483                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/vendor/libvendor.so
+7fdb50099000-7fdb500a7000 r-xp 00019000 00:21 4200483                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/vendor/libvendor.so
+7fdb500a7000-7fdb500af000 r--p 00027000 00:21 4200483                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/vendor/libvendor.so
+7fdb500af000-7fdb500b1000 r--p 0002f000 00:21 4200483                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/vendor/libvendor.so
+7fdb500b1000-7fdb500b2000 rw-p 00031000 00:21 4200483                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/vendor/libvendor.so
+7fdb500b2000-7fdb500b3000 rw-p 00000000 00:00 0 
+7fdb500b3000-7fdb500c6000 r--p 00000000 00:21 4200511                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/core/libcore.so
+7fdb500c6000-7fdb500f1000 r-xp 00013000 00:21 4200511                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/core/libcore.so
+7fdb500f1000-7fdb500fc000 r--p 0003e000 00:21 4200511                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/core/libcore.so
+7fdb500fc000-7fdb500fe000 r--p 00048000 00:21 4200511                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/core/libcore.so
+7fdb500fe000-7fdb500ff000 rw-p 0004a000 00:21 4200511                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/build/core/libcore.so
+7fdb500ff000-7fdb50200000 rw-p 00000000 00:00 0 
+7fdb50200000-7fdb50910000 rwxp 00000000 00:00 0 
+7fdb50910000-7fdb53200000 ---p 00000000 00:00 0 
+7fdb53200000-7fdb53201000 r--s 00000000 00:21 1266                       /var/cache/fontconfig/8d4af663993b81a124ee82e610bb31f9-le64.cache-9
+7fdb53201000-7fdb53202000 rw-s 10590d000 00:10 1083                      anon_inode:i915.gem
+7fdb53202000-7fdb53203000 rw-s 101844000 00:10 1083                      anon_inode:i915.gem
+7fdb53203000-7fdb53204000 r--p 00000000 00:21 972836                     /usr/lib/libwayland-egl.so.1.25.0
+7fdb53204000-7fdb53205000 r-xp 00001000 00:21 972836                     /usr/lib/libwayland-egl.so.1.25.0
+7fdb53205000-7fdb53206000 r--p 00002000 00:21 972836                     /usr/lib/libwayland-egl.so.1.25.0
+7fdb53206000-7fdb53207000 r--p 00002000 00:21 972836                     /usr/lib/libwayland-egl.so.1.25.0
+7fdb53207000-7fdb53208000 rw-p 00003000 00:21 972836                     /usr/lib/libwayland-egl.so.1.25.0
+7fdb53208000-7fdb5320a000 r--p 00000000 00:21 21979                      /usr/lib/libffi.so.8.2.0
+7fdb5320a000-7fdb53211000 r-xp 00002000 00:21 21979                      /usr/lib/libffi.so.8.2.0
+7fdb53211000-7fdb53212000 r--p 00009000 00:21 21979                      /usr/lib/libffi.so.8.2.0
+7fdb53212000-7fdb53213000 r--p 0000a000 00:21 21979                      /usr/lib/libffi.so.8.2.0
+7fdb53213000-7fdb53214000 rw-p 0000b000 00:21 21979                      /usr/lib/libffi.so.8.2.0
+7fdb53214000-7fdb53217000 r--p 00000000 00:21 972830                     /usr/lib/libwayland-client.so.0.25.0
+7fdb53217000-7fdb5321e000 r-xp 00003000 00:21 972830                     /usr/lib/libwayland-client.so.0.25.0
+7fdb5321e000-7fdb53221000 r--p 0000a000 00:21 972830                     /usr/lib/libwayland-client.so.0.25.0
+7fdb53221000-7fdb53223000 r--p 0000c000 00:21 972830                     /usr/lib/libwayland-client.so.0.25.0
+7fdb53223000-7fdb53224000 rw-p 0000e000 00:21 972830                     /usr/lib/libwayland-client.so.0.25.0
+7fdb53224000-7fdb53300000 rw-p 00000000 00:00 0 
+7fdb53300000-7fdb53304000 ---p 00000000 00:00 0 
+7fdb53304000-7fdb53400000 rw-p 00000000 00:00 0 
+7fdb53400000-7fdb53497000 r--p 00000000 00:21 458778                     /usr/lib/libstdc++.so.6.0.34
+7fdb53497000-7fdb535ec000 r-xp 00097000 00:21 458778                     /usr/lib/libstdc++.so.6.0.34
+7fdb535ec000-7fdb5367e000 r--p 001ec000 00:21 458778                     /usr/lib/libstdc++.so.6.0.34
+7fdb5367e000-7fdb5368f000 r--p 0027e000 00:21 458778                     /usr/lib/libstdc++.so.6.0.34
+7fdb5368f000-7fdb53690000 rw-p 0028f000 00:21 458778                     /usr/lib/libstdc++.so.6.0.34
+7fdb53690000-7fdb53694000 rw-p 00000000 00:00 0 
+7fdb53694000-7fdb53695000 rw-s 101716000 00:10 1083                      anon_inode:i915.gem
+7fdb53695000-7fdb53696000 r--p 00000000 00:21 1128287                    /usr/lib/jvm/java-21-openjdk/lib/libextnet.so
+7fdb53696000-7fdb53697000 r-xp 00001000 00:21 1128287                    /usr/lib/jvm/java-21-openjdk/lib/libextnet.so
+7fdb53697000-7fdb53698000 r--p 00002000 00:21 1128287                    /usr/lib/jvm/java-21-openjdk/lib/libextnet.so
+7fdb53698000-7fdb53699000 r--p 00002000 00:21 1128287                    /usr/lib/jvm/java-21-openjdk/lib/libextnet.so
+7fdb53699000-7fdb5369a000 rw-p 00003000 00:21 1128287                    /usr/lib/jvm/java-21-openjdk/lib/libextnet.so
+7fdb5369a000-7fdb536a7000 r--p 00000000 00:21 4200518                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/lib/librender_bridge.so
+7fdb536a7000-7fdb536c3000 r-xp 0000d000 00:21 4200518                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/lib/librender_bridge.so
+7fdb536c3000-7fdb536d0000 r--p 00029000 00:21 4200518                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/lib/librender_bridge.so
+7fdb536d0000-7fdb536d1000 r--p 00036000 00:21 4200518                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/lib/librender_bridge.so
+7fdb536d1000-7fdb536d2000 rw-p 00037000 00:21 4200518                    /home/juandev/CodingProjects/college/RenderAPI/offScreenRender/lib/librender_bridge.so
+7fdb536d2000-7fdb536e2000 r--p 00000000 00:21 945601                     /usr/lib/libm.so.6
+7fdb536e2000-7fdb53779000 r-xp 00010000 00:21 945601                     /usr/lib/libm.so.6
+7fdb53779000-7fdb537fe000 r--p 000a7000 00:21 945601                     /usr/lib/libm.so.6
+7fdb537fe000-7fdb537ff000 r--p 0012c000 00:21 945601                     /usr/lib/libm.so.6
+7fdb537ff000-7fdb53800000 rw-p 0012d000 00:21 945601                     /usr/lib/libm.so.6
+7fdb53800000-7fdb53810000 r--p 00000000 00:21 1128329                    /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fdb53810000-7fdb54717000 r-xp 00010000 00:21 1128329                    /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fdb54717000-7fdb549f1000 r--p 00f17000 00:21 1128329                    /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fdb549f1000-7fdb54ac7000 r--p 011f0000 00:21 1128329                    /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fdb54ac7000-7fdb54af7000 rw-p 012c6000 00:21 1128329                    /usr/lib/jvm/java-21-openjdk/lib/server/libjvm.so
+7fdb54af7000-7fdb54b5d000 rw-p 00000000 00:00 0 
+7fdb54b5d000-7fdb54b5f000 r--p 00000000 00:21 955422                     /usr/lib/libXdmcp.so.6.0.0
+7fdb54b5f000-7fdb54b61000 r-xp 00002000 00:21 955422                     /usr/lib/libXdmcp.so.6.0.0
+7fdb54b61000-7fdb54b63000 r--p 00004000 00:21 955422                     /usr/lib/libXdmcp.so.6.0.0
+7fdb54b63000-7fdb54b64000 r--p 00005000 00:21 955422                     /usr/lib/libXdmcp.so.6.0.0
+7fdb54b64000-7fdb54b65000 rw-p 00006000 00:21 955422                     /usr/lib/libXdmcp.so.6.0.0
+7fdb54b65000-7fdb54b66000 r--p 00000000 00:21 84686                      /usr/lib/libXau.so.6.0.0
+7fdb54b66000-7fdb54b67000 r-xp 00001000 00:21 84686                      /usr/lib/libXau.so.6.0.0
+7fdb54b67000-7fdb54b68000 r--p 00002000 00:21 84686                      /usr/lib/libXau.so.6.0.0
+7fdb54b68000-7fdb54b69000 r--p 00002000 00:21 84686                      /usr/lib/libXau.so.6.0.0
+7fdb54b69000-7fdb54b6a000 rw-p 00003000 00:21 84686                      /usr/lib/libXau.so.6.0.0
+7fdb54b6a000-7fdb54b6c000 r--p 00000000 00:21 1128307                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fdb54b6c000-7fdb54b6f000 r-xp 00002000 00:21 1128307                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fdb54b6f000-7fdb54b70000 r--p 00005000 00:21 1128307                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fdb54b70000-7fdb54b71000 r--p 00006000 00:21 1128307                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fdb54b71000-7fdb54b72000 rw-p 00007000 00:21 1128307                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement_ext.so
+7fdb54b72000-7fdb54b74000 r--p 00000000 00:21 1128305                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fdb54b74000-7fdb54b75000 r-xp 00002000 00:21 1128305                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fdb54b75000-7fdb54b76000 r--p 00003000 00:21 1128305                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fdb54b76000-7fdb54b77000 r--p 00003000 00:21 1128305                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fdb54b77000-7fdb54b78000 rw-p 00004000 00:21 1128305                    /usr/lib/jvm/java-21-openjdk/lib/libmanagement.so
+7fdb54b78000-7fdb54b7f000 r--s 00000000 00:21 946312                     /usr/lib/gconv/gconv-modules.cache
+7fdb54b7f000-7fdb54c00000 rw-p 00000000 00:00 0 
+7fdb54c00000-7fdb54c24000 r--p 00000000 00:21 945591                     /usr/lib/libc.so.6
+7fdb54c24000-7fdb54d95000 r-xp 00024000 00:21 945591                     /usr/lib/libc.so.6
+7fdb54d95000-7fdb54e05000 r--p 00195000 00:21 945591                     /usr/lib/libc.so.6
+7fdb54e05000-7fdb54e09000 r--p 00204000 00:21 945591                     /usr/lib/libc.so.6
+7fdb54e09000-7fdb54e0b000 rw-p 00208000 00:21 945591                     /usr/lib/libc.so.6
+7fdb54e0b000-7fdb54e13000 rw-p 00000000 00:00 0 
+7fdb54e13000-7fdb54e14000 rw-s 10590e000 00:10 1083                      anon_inode:i915.gem
+7fdb54e14000-7fdb54e15000 rw-p 00000000 00:00 0 
+7fdb54e15000-7fdb54e36000 r--p 00000000 00:21 946276                     /usr/share/locale/es/LC_MESSAGES/libc.mo
+7fdb54e36000-7fdb54e38000 r--p 00000000 00:21 1128318                    /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fdb54e38000-7fdb54e3c000 r-xp 00002000 00:21 1128318                    /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fdb54e3c000-7fdb54e3e000 r--p 00006000 00:21 1128318                    /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fdb54e3e000-7fdb54e3f000 r--p 00007000 00:21 1128318                    /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fdb54e3f000-7fdb54e40000 rw-p 00008000 00:21 1128318                    /usr/lib/jvm/java-21-openjdk/lib/libzip.so
+7fdb54e40000-7fdb54e43000 r--p 00000000 00:21 1128309                    /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fdb54e43000-7fdb54e4b000 r-xp 00003000 00:21 1128309                    /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fdb54e4b000-7fdb54e4d000 r--p 0000b000 00:21 1128309                    /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fdb54e4d000-7fdb54e4e000 r--p 0000c000 00:21 1128309                    /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fdb54e4e000-7fdb54e4f000 rw-p 0000d000 00:21 1128309                    /usr/lib/jvm/java-21-openjdk/lib/libnet.so
+7fdb54e4f000-7fdb54e5e000 rw-p 00000000 00:00 0 
+7fdb54e5e000-7fdb54eaf000 ---p 00000000 00:00 0 
+7fdb54eaf000-7fdb54eb9000 r--p 00000000 00:21 1128294                    /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fdb54eb9000-7fdb54ec7000 r-xp 0000a000 00:21 1128294                    /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fdb54ec7000-7fdb54ecc000 r--p 00018000 00:21 1128294                    /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fdb54ecc000-7fdb54ecd000 r--p 0001d000 00:21 1128294                    /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fdb54ecd000-7fdb54ece000 rw-p 0001e000 00:21 1128294                    /usr/lib/jvm/java-21-openjdk/lib/libjava.so
+7fdb54ece000-7fdb54ecf000 rw-p 00000000 00:00 0 
+7fdb54ecf000-7fdb54ed3000 r--p 00000000 00:21 458770                     /usr/lib/libgcc_s.so.1
+7fdb54ed3000-7fdb54ef6000 r-xp 00004000 00:21 458770                     /usr/lib/libgcc_s.so.1
+7fdb54ef6000-7fdb54efa000 r--p 00027000 00:21 458770                     /usr/lib/libgcc_s.so.1
+7fdb54efa000-7fdb54efb000 r--p 0002a000 00:21 458770                     /usr/lib/libgcc_s.so.1
+7fdb54efb000-7fdb54efc000 rw-p 0002b000 00:21 458770                     /usr/lib/libgcc_s.so.1
+7fdb54efc000-7fdb54eff000 rw-p 00000000 00:00 0 
+7fdb54eff000-7fdb54f02000 r--p 00000000 00:21 645443                     /usr/lib/libz.so.1.3.2
+7fdb54f02000-7fdb54f12000 r-xp 00003000 00:21 645443                     /usr/lib/libz.so.1.3.2
+7fdb54f12000-7fdb54f18000 r--p 00013000 00:21 645443                     /usr/lib/libz.so.1.3.2
+7fdb54f18000-7fdb54f19000 r--p 00018000 00:21 645443                     /usr/lib/libz.so.1.3.2
+7fdb54f19000-7fdb54f1a000 rw-p 00019000 00:21 645443                     /usr/lib/libz.so.1.3.2
+7fdb54f1a000-7fdb54f1b000 rw-p 00000000 00:00 0 
+7fdb54f1b000-7fdb54f22000 r--p 00000000 00:21 1128310                    /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fdb54f22000-7fdb54f2b000 r-xp 00007000 00:21 1128310                    /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fdb54f2b000-7fdb54f2f000 r--p 00010000 00:21 1128310                    /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fdb54f2f000-7fdb54f30000 r--p 00014000 00:21 1128310                    /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fdb54f30000-7fdb54f31000 rw-p 00015000 00:21 1128310                    /usr/lib/jvm/java-21-openjdk/lib/libnio.so
+7fdb54f31000-7fdb54f39000 rw-s 00000000 00:2e 1056                       /tmp/hsperfdata_juandev/187459
+7fdb54f39000-7fdb54f3a000 ---p 00000000 00:00 0 
+7fdb54f3a000-7fdb54f3b000 r--p 00000000 00:00 0 
+7fdb54f3b000-7fdb54f3c000 ---p 00000000 00:00 0 
+7fdb54f3c000-7fdb54f3d000 r--p 00000000 00:21 1128298                    /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fdb54f3d000-7fdb54f3f000 r-xp 00001000 00:21 1128298                    /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fdb54f3f000-7fdb54f40000 r--p 00003000 00:21 1128298                    /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fdb54f40000-7fdb54f41000 r--p 00004000 00:21 1128298                    /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fdb54f41000-7fdb54f42000 rw-p 00005000 00:21 1128298                    /usr/lib/jvm/java-21-openjdk/lib/libjimage.so
+7fdb54f42000-7fdb54f44000 r--p 00000000 00:21 1128299                    /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fdb54f44000-7fdb54f4e000 r-xp 00002000 00:21 1128299                    /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fdb54f4e000-7fdb54f51000 r--p 0000c000 00:21 1128299                    /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fdb54f51000-7fdb54f52000 r--p 0000f000 00:21 1128299                    /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fdb54f52000-7fdb54f53000 rw-p 00010000 00:21 1128299                    /usr/lib/jvm/java-21-openjdk/lib/libjli.so
+7fdb54f53000-7fdb54f55000 rw-p 00000000 00:00 0 
+7fdb54f55000-7fdb54f59000 r--p 00000000 00:00 0                          [vvar]
+7fdb54f59000-7fdb54f5b000 r--p 00000000 00:00 0                          [vvar_vclock]
+7fdb54f5b000-7fdb54f5d000 r-xp 00000000 00:00 0                          [vdso]
+7fdb54f5d000-7fdb54f5e000 r--p 00000000 00:21 945582                     /usr/lib/ld-linux-x86-64.so.2
+7fdb54f5e000-7fdb54f88000 r-xp 00001000 00:21 945582                     /usr/lib/ld-linux-x86-64.so.2
+7fdb54f88000-7fdb54f96000 r--p 0002b000 00:21 945582                     /usr/lib/ld-linux-x86-64.so.2
+7fdb54f96000-7fdb54f98000 r--p 00039000 00:21 945582                     /usr/lib/ld-linux-x86-64.so.2
+7fdb54f98000-7fdb54f99000 rw-p 0003b000 00:21 945582                     /usr/lib/ld-linux-x86-64.so.2
+7fdb54f99000-7fdb54f9a000 rw-p 00000000 00:00 0 
+7ffe11c4b000-7ffe11c6d000 rw-p 00000000 00:00 0                          [stack]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]
+Total number of mappings: 719
+
+JVMTI agents: none
+
+
+VM Arguments:
+jvm_args: -XX:TieredStopAtLevel=1 
+java_command: com.studio3d.backend.RenderApIbackendApplication
+java_class_path (initial): /home/juandev/CodingProjects/college/RenderAPI/RenderAPIbackend/target/classes:/home/juandev/.m2/repository/ch/qos/logback/logback-classic/1.4.14/logback-classic-1.4.14.jar:/home/juandev/.m2/repository/ch/qos/logback/logback-core/1.4.14/logback-core-1.4.14.jar:/home/juandev/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.21.1/log4j-to-slf4j-2.21.1.jar:/home/juandev/.m2/repository/org/apache/logging/log4j/log4j-api/2.21.1/log4j-api-2.21.1.jar:/home/juandev/.m2/repository/org/slf4j/jul-to-slf4j/2.0.13/jul-to-slf4j-2.0.13.jar:/home/juandev/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/home/juandev/.m2/repository/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar:/home/juandev/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.15.4/jackson-datatype-jdk8-2.15.4.jar:/home/juandev/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.4/jackson-datatype-jsr310-2.15.4.jar:/home/juandev/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.15.4/jackson-module-parameter-names-2.15.4.jar:/home/juandev/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.20/tomcat-embed-core-10.1.20.jar:/home/juandev/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.20/tomcat-embed-el-10.1.20.jar:/home/juandev/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.20/tomcat-embed-websocket-10.1.20.jar:/home/juandev/.m2/repository/org/springframework/spring-web/6.1.6/spring-web-6.1.6.jar:/home/juandev/.m2/repository/org/springframework/spring-beans/6.1.6/spring-beans-6.1.6.jar:/home/juandev/.m2/repository/io/micrometer/micrometer-observation/1.12.5/micrometer-observation-1.12.5.jar:/home/juandev/.m2/repository/io/micrometer/micrometer-commons/1.12.5/micrometer-commons-1.12.5.jar:/home/juandev/.m2/repository/org/springframework/spring-webmvc/6.1.6/spring-webmvc-6.1.6.jar:/home/juandev/.m2/repository/org/springframework/spring-aop/6.1.6/spring-aop-6.1.6.jar:/home/juandev/.m2/repository/org/springframework/spring-context/6.1.6/spring-context-6.1.6.jar:/home/juandev/.m2/repository/org/springframework/spring-expression/6.1.6/spring-expression-6.1.6.jar:/home/juandev/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.15.4/jackson-databind-2.15.4.jar:/home/juandev/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.15.4/jackson-annotations-2.15.4.jar:/home/juandev/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.15.4/jackson-core-2.15.4.jar:/home/juandev/.m2/repository/org/springframework/boot/spring-boot-devtools/3.2.5/spring-boot-devtools-3.2.5.jar:/home/juandev/.m2/repository/org/springframework/boot/spring-boot/3.2.5/spring-boot-3.2.5.jar:/home/juandev/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.2.5/spring-boot-autoconfigure-3.2.5.jar:/home/juandev/.m2/repository/org/slf4j/slf4j-api/2.0.13/slf4j-api-2.0.13.jar:/home/juandev/.m2/repository/org/springframework/spring-core/6.1.6/spring-core-6.1.6.jar:/home/juandev/.m2/repository/org/springframework/spring-jcl/6.1.6/spring-jcl-6.1.6.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 3                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 1                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 4                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 127926272                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 2015363072                                {product} {ergonomic}
+   size_t MaxNewSize                               = 1209008128                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 4096                                   {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 0                                      {pd product} {ergonomic}
+     bool ProfileInterpreter                       = false                                  {pd product} {command line}
+    uintx ProfiledCodeHeapSize                     = 0                                      {pd product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 2015363072                             {manageable} {ergonomic}
+     intx TieredStopAtLevel                        = 1                                         {product} {command line}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+IMPLEMENTOR="Arch Linux"
+JAVA_RUNTIME_VERSION="21.0.11+10"
+JAVA_VERSION="21.0.11"
+JAVA_VERSION_DATE="2026-04-21"
+LIBC="gnu"
+MODULES="java.base java.compiler java.datatransfer java.xml java.prefs java.desktop java.instrument java.logging java.management java.security.sasl java.naming java.rmi java.management.rmi java.net.http java.scripting java.security.jgss java.transaction.xa java.sql java.sql.rowset java.xml.crypto java.se java.smartcardio jdk.accessibility jdk.internal.jvmstat jdk.attach jdk.charsets jdk.internal.opt jdk.zipfs jdk.compiler jdk.crypto.ec jdk.crypto.cryptoki jdk.dynalink jdk.internal.ed jdk.editpad jdk.hotspot.agent jdk.httpserver jdk.incubator.vector jdk.internal.le jdk.internal.vm.ci jdk.internal.vm.compiler jdk.internal.vm.compiler.management jdk.jartool jdk.javadoc jdk.jcmd jdk.management jdk.management.agent jdk.jconsole jdk.jdeps jdk.jdwp.agent jdk.jdi jdk.jfr jdk.jlink jdk.jpackage jdk.jshell jdk.jsobject jdk.jstatd jdk.localedata jdk.management.jfr jdk.naming.dns jdk.naming.rmi jdk.net jdk.nio.mapmode jdk.random jdk.sctp jdk.security.auth jdk.security.jgss jdk.unsupported jdk.unsupported.desktop jdk.xml.dom"
+OS_ARCH="x86_64"
+OS_NAME="Linux"
+SOURCE=""
+
+Environment Variables:
+PATH=/usr/local/sbin:/usr/local/bin:/usr/bin:/usr/lib/jvm/default/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl
+SHELL=/usr/bin/zsh
+DISPLAY=:1
+WAYLAND_DISPLAY=wayland-1
+LANG=es_MX.UTF-8
+LC_NUMERIC=es_CO.UTF-8
+LC_TIME=es_CO.UTF-8
+TERM=xterm-kitty
+
+Active Locale:
+LC_ALL=LC_CTYPE=es_MX.UTF-8;LC_NUMERIC=es_CO.UTF-8;LC_TIME=es_CO.UTF-8;LC_COLLATE=es_MX.UTF-8;LC_MONETARY=es_CO.UTF-8;LC_MESSAGES=es_MX.UTF-8;LC_PAPER=es_CO.UTF-8;LC_NAME=es_CO.UTF-8;LC_ADDRESS=es_CO.UTF-8;LC_TELEPHONE=es_CO.UTF-8;LC_MEASUREMENT=es_CO.UTF-8;LC_IDENTIFICATION=es_CO.UTF-8
+LC_COLLATE=es_MX.UTF-8
+LC_CTYPE=es_MX.UTF-8
+LC_MESSAGES=es_MX.UTF-8
+LC_MONETARY=es_CO.UTF-8
+LC_NUMERIC=es_CO.UTF-8
+LC_TIME=es_CO.UTF-8
+
+Signal Handlers:
+   SIGSEGV: 0x00007fdb5460e240 in libjvm.so+14737984, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGBUS: 0x00007fdb5460e240 in libjvm.so+14737984, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGFPE: 0x00007fdb5460e240 in libjvm.so+14737984, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGPIPE: 0x00007fdb54467700 in libjvm.so+13006592, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGXFSZ: 0x00007fdb54467700 in libjvm.so+13006592, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGILL: 0x00007fdb5460e240 in libjvm.so+14737984, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGUSR2: 0x00007fdb54469020 in libjvm.so+13013024, mask=00000000000000000000000000000000, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGHUP: 0x00007fdb54466a60 in libjvm.so+13003360, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGINT: SIG_IGN, mask=00000000000000000000000000000000, flags=none, blocked
+   SIGTERM: 0x00007fdb54466a60 in libjvm.so+13003360, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGQUIT: 0x00007fdb54466a60 in libjvm.so+13003360, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGTRAP: 0x00007fdb5460e240 in libjvm.so+14737984, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+DISTRIB_ID="EndeavourOS"
+DISTRIB_RELEASE="rolling"
+DISTRIB_DESCRIPTION="EndeavourOS Linux"
+DISTRIB_CODENAME="rolling"
+uname: Linux 6.18.23-1-lts #1 SMP PREEMPT_DYNAMIC Sun, 19 Apr 2026 07:41:19 +0000 x86_64
+OS uptime: 0 days 8:05 hours
+libc: glibc 2.43 NPTL 2.43 
+rlimit (soft/hard): STACK 8192k/infinity , CORE infinity/infinity , NPROC 30595/30595 , NOFILE 524288/524288 , AS infinity/infinity , CPU infinity/infinity , DATA infinity/infinity , FSIZE infinity/infinity , MEMLOCK 8192k/8192k
+load average: 3,30 3,42 3,56
+
+/proc/meminfo:
+MemTotal:        7868508 kB
+MemFree:          197108 kB
+MemAvailable:    2246708 kB
+Buffers:              20 kB
+Cached:          2188756 kB
+SwapCached:       805492 kB
+Active:          3171692 kB
+Inactive:        3518596 kB
+Active(anon):    2361236 kB
+Inactive(anon):  2079560 kB
+Active(file):     810456 kB
+Inactive(file):  1439036 kB
+Unevictable:      140036 kB
+Mlocked:             476 kB
+SwapTotal:       9227464 kB
+SwapFree:        6966664 kB
+Zswap:            393592 kB
+Zswapped:        1280884 kB
+Dirty:              2096 kB
+Writeback:             0 kB
+AnonPages:       4484652 kB
+Mapped:           491640 kB
+Shmem:            670304 kB
+KReclaimable:      93288 kB
+Slab:             242220 kB
+SReclaimable:      93288 kB
+SUnreclaim:       148932 kB
+KernelStack:       17576 kB
+PageTables:        66424 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    13161716 kB
+Committed_AS:   14175048 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       62144 kB
+VmallocChunk:          0 kB
+Percpu:             2208 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:    270336 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:    110592 kB
+FilePmdMapped:     98304 kB
+CmaTotal:              0 kB
+CmaFree:               0 kB
+Unaccepted:            0 kB
+Balloon:               0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      181132 kB
+DirectMap2M:     6899712 kB
+DirectMap1G:     1048576 kB
+
+/sys/kernel/mm/transparent_hugepage/enabled: [always] madvise never
+/sys/kernel/mm/transparent_hugepage/hpage_pmd_size: 2097152
+/sys/kernel/mm/transparent_hugepage/defrag (defrag/compaction efforts parameter): always defer defer+madvise [madvise] never
+
+Process Memory:
+Virtual Size: 5876312K (peak: 5876472K)
+Resident Set Size: 247708K (peak: 256440K) (anon: 152680K, file: 94480K, shmem: 548K)
+Swapped out: 0K
+
+[error occurred during error reporting (printing OS information), id 0xb, SIGSEGV (0xb) at pc=0x00007fdb54ca2b20]
+CPU: total 4 (initial active 4) (2 cores per cpu, 2 threads per core) family 6 model 142 stepping 9 microcode 0xf6, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, fma, vzeroupper, clflush, clflushopt, rdtscp, f16c
+CPU Model and flags from /proc/cpuinfo:
+model name	: Intel(R) Core(TM) i5-7300U CPU @ 2.60GHz
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust sgx bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp md_clear flush_l1d arch_capabilities
+
+Online cpus: 0-3
+Offline cpus: 
+BIOS frequency limitation: <Not Available>
+Frequency switch latency (ns): 0
+Available cpu frequencies: <Not Available>
+Current governor: powersave
+Core performance/turbo boost: <Not Available>
+
+Memory: 4k page, physical 7868508k(2246708k free), swap 9227464k(6966664k free)
+Page Sizes: 4k
+
+vm_info: OpenJDK 64-Bit Server VM (21.0.11+10) for linux-amd64 JRE (21.0.11+10), built on 2026-04-21T21:02:55Z by "builduser" with gcc 15.2.1 20260209
+
+END.

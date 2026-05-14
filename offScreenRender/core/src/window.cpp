@@ -32,6 +32,7 @@ Window *Window::createOffscreen(int width, int height) {
   w->offscreen = true;
 
   glfwInit();
+  glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
   glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
   w->setProfile();
 
@@ -72,6 +73,7 @@ void Window::windowSizeCallBack(GLFWwindow *window, int width, int height) {
 }
 
 Window::~Window() {
+  std::cerr << "WINDOW::DESTRUCTOR_CALL\n";
   glfwDestroyWindow(window);
   glfwTerminate();
 }

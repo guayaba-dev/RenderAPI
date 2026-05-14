@@ -1,8 +1,7 @@
 
-#include "core/meshManager.h"
-#include "detail/qualifier.hpp"
-#include "fwd.hpp"
+#include <core/meshManager.h>
 #include <core/pch.hpp>
+#include <fwd.hpp>
 
 #include <core/components.h>
 #include <core/engine.h>

@@ -27,9 +27,11 @@ public class RenderController {
             @RequestParam("config") String configJson
     ) {
         log.info("Render recibido: {}", modelFile.getOriginalFilename());
+        log.info("Scene recibido: {}", configJson);
 
         SceneData sceneData = new SceneData();
         sceneData.setModelUrl(modelFile.getOriginalFilename());
+        sceneData.setSceneJSON(configJson);
         RenderJob job = jobService.createJob(sceneData);
         return ResponseEntity.ok(Map.of("jobId", job.getId()));
     }

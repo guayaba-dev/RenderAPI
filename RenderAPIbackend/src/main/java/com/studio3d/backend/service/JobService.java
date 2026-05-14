@@ -36,7 +36,8 @@ public class JobService {
         job.setStatus(JobStatus.PROCESSING);
         log.info("Procesando job: {}", job.getId());
         try {
-            String sceneJson = objectMapper.writeValueAsString(job.getSceneData());
+            //String sceneJson = objectMapper.writeValueAsString(job.getSceneData().getSceneJSON());
+            String sceneJson = job.getSceneData().getSceneJSON();
             RenderRequest.RenderSettings settings = new RenderRequest.RenderSettings();
             byte[] imageBytes = renderEngine.render(settings, sceneJson);
             // Por ahora guardamos los bytes en memoria como base64

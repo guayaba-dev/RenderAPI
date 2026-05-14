@@ -9,6 +9,7 @@ target_sources(vendor
 # Exponer headers
 target_include_directories(vendor
     PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}/nlohmann      # entt.hpp y stb_image.h
         ${CMAKE_CURRENT_SOURCE_DIR}/include      # entt.hpp y stb_image.h
         ${CMAKE_CURRENT_SOURCE_DIR}/glad/include # glad/
         ${CMAKE_CURRENT_SOURCE_DIR}/glm          # glm/
