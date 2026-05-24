@@ -18,6 +18,8 @@ public:
   void loadNormalMesh(const std::string &name, const float vertices[],
                       const int vertexSize, MeshComponent &mesh);
 
+  bool loadObj(const std::string &path, MeshComponent &mesh);
+
 private:
   unsigned int loadFromCache(std::string &name);
 

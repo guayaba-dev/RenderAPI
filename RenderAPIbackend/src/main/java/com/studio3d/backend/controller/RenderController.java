@@ -44,8 +44,22 @@ public class RenderController {
         ObjectMapper mapper = new ObjectMapper();
         Map sceneMap = mapper.readValue(configJson, Map.class);
         sceneMap.put("modelPath", tmpPath);
-        String enrichedJson = mapper.writeValueAsString(sceneMap);
 
+            // Ruta absoluta a los assets del motor
+        String assetsPath = Paths.get(System.getProperty("user.dir"))
+                .getParent()
+                .resolve("offScreenRender/assets")
+                .toAbsolutePath()
+                .toString();
+
+
+        log.error(System.getProperty("user.dir"));
+        log.error(assetsPath);
+
+        sceneMap.put("modelPath", tmpPath);
+        sceneMap.put("assetsPath", assetsPath); // ← agrega esto
+
+        String enrichedJson = mapper.writeValueAsString(sceneMap);
 
         SceneData sceneData = new SceneData();
         sceneData.setModelUrl(modelFile.getOriginalFilename());

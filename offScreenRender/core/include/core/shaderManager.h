@@ -1,5 +1,6 @@
 #pragma once
 
+#include <iostream>
 #include <string>
 #include <unordered_map>
 
@@ -15,6 +16,8 @@ public:
                           const std::string &fragmentPath);
 
   unsigned int getShader(const std::string &name);
+
+  void clear() { cachedShaders.clear(); }
 
 private:
   unsigned int loadFromCache(const std::string &name);

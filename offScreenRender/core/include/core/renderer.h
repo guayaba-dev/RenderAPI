@@ -5,13 +5,16 @@
 
 namespace Renderer {
 
-extern std::shared_ptr<Window> windowPtr;
+extern std::weak_ptr<Window> windowPtr;
 extern entt::entity activeCamera;
 
 // FBO para offscreen rendering
 extern unsigned int fbo;
 extern unsigned int fboTexture;
 extern unsigned int rbo;
+
+extern int fboWidth;
+extern int fboHeight;
 
 void BeginDraw();
 void EndDraw();

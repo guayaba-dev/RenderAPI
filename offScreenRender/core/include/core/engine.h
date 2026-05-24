@@ -11,6 +11,7 @@
 #include "system.h"
 #include "window.h"
 #include <GLFW/glfw3.h>
+#include <iostream>
 #include <memory>
 
 class Engine {
@@ -73,5 +74,10 @@ public:
       Renderer::drawMeshes(world);
       Renderer::EndDraw();
     }
+  };
+
+  ~Engine() {
+    shaderMag.clear();
+    std::cerr << "Engine::Destrution\n";
   };
 };

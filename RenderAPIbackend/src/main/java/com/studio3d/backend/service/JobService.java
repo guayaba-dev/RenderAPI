@@ -31,7 +31,7 @@ public class JobService {
         return job;
     }
 
-    @Async
+    @Async("renderExecutor")
     public void processJob(RenderJob job) {
         job.setStatus(JobStatus.PROCESSING);
         log.info("Procesando job: {}", job.getId());
